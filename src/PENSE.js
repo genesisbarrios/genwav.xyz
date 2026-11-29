@@ -14,10 +14,10 @@ const LINKS = [
   { name: "Apple", href: "https://music.apple.com/us/album/pens%C3%A9/6834978135?i=6834978136", icon: <AppleLogo className="logoSize" style={{ color: '#FA4C64', marginRight: "5px" }} size={50} />, color: '#FA4C64' },
   { name: "Soundcloud", href: "https://soundcloud.com/genwav/pense", icon: <SoundcloudLogo className="logoSize" style={{ color: '#FF7000', marginRight: "5px" }} size={50} />, color: '#FF7000' },
   { name: "Tidal", href: "https://tidal.com/album/pens%C3%A9/579224851", icon: <TidalLogo className="logoSize" style={{ color: 'white', marginRight: "5px" }} size={50} /> },
-  { name: "YouTube", href: "https://www.youtube.com/watch?v=xdy6GfV0n6M", icon: <YoutubeLogo className="logoSize" style={{ color: 'red', marginRight: "5px" }} size={50} />, color: 'red' },
+  { name: "YouTube", href: "https://www.youtube.com/watch?v=dYx0bxCdg-k", icon: <YoutubeLogo className="logoSize" style={{ color: 'red', marginRight: "5px" }} size={50} />, color: 'red' },
   { name: "Deezer", href: "https://www.deezer.com/us/album/1147249151", icon: <img className="logoSize" style={{ marginRight: "5px", display: "inline-block" }} src="/deezer.png" width={50} alt="Deezer" />, color: '#A238FF' },
   { name: "Pandora", href: "https://www.pandora.com/artist/genwav/pense/ALn764vbJrt3J3K", icon: <img className="logoSize" style={{ marginRight: "5px" }} src="/pandora.png" width={50} alt="Pandora" />, color: '#00A0EE' },
-  { name: "Amazon", href: "", icon: <AmazonLogo className="logoSize" style={{ color: '#FF7000', marginRight: "5px" }} size={50} />, color: '#FF7000' },
+  { name: "Amazon", href: "https://www.amazon.com/music/player/albums/B0HRRHM55X", icon: <AmazonLogo className="logoSize" style={{ color: '#FF7000', marginRight: "5px" }} size={50} />, color: '#FF7000' },
   { name: "Bandcamp", href: "", icon: <img className="logoSize" style={{ marginRight: "5px" }} src="/Bandcamp.png" width={50} alt="Bandcamp" />, color: '#17A0C4' },
 ];
 const PENSE = () => {
@@ -88,6 +88,8 @@ const PENSE = () => {
         </Grid>
       )}
       </div>
+
+      <iframe id="NEWVideo" style={{display:"block", margin:"0 auto 3%", maxWidth:"100%"}} width="50%" height="415" src="https://www.youtube.com/embed/xdy6GfV0n6M" title="Pensé - gen.wav Official Music Video" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 
       <div className="aboutNEW" style={{marginBottom:"3%"}}>
         <h2>Credits</h2>
