@@ -18,7 +18,7 @@ const LINKS = [
   { name: "Deezer", href: "https://www.deezer.com/us/album/1147249151", icon: <img className="logoSize" style={{ marginRight: "5px", display: "inline-block" }} src="/deezer.png" width={50} alt="Deezer" />, color: '#A238FF' },
   { name: "Pandora", href: "https://www.pandora.com/artist/genwav/pense/ALn764vbJrt3J3K", icon: <img className="logoSize" style={{ marginRight: "5px" }} src="/pandora.png" width={50} alt="Pandora" />, color: '#00A0EE' },
   { name: "Amazon", href: "https://www.amazon.com/music/player/albums/B0HRRHM55X", icon: <AmazonLogo className="logoSize" style={{ color: '#FF7000', marginRight: "5px" }} size={50} />, color: '#FF7000' },
-  { name: "Bandcamp", href: "", icon: <img className="logoSize" style={{ marginRight: "5px" }} src="/Bandcamp.png" width={50} alt="Bandcamp" />, color: '#17A0C4' },
+  { name: "Bandcamp", href: "https://genwav.bandcamp.com/track/pens", icon: <img className="logoSize" style={{ marginRight: "5px" }} src="/Bandcamp.png" width={50} alt="Bandcamp" />, color: '#17A0C4' },
 ];
 const PENSE = () => {
 
