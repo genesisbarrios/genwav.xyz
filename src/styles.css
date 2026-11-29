@@ -387,6 +387,11 @@ button.legend{
     width:25px;
   }
 
+  /* Tighter link rows on mobile (logo box matches the 25px logo) */
+  .tight-links .logo-button-container .logoSize{
+    height:32px;
+  }
+
   .logo-row {
     gap: 12px;
   }

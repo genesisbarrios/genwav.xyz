@@ -71,7 +71,7 @@ const PENSE = () => {
       </div>
 
       {LINKS_LIVE && (
-        <Grid className="linksContainer release-hero__links" container spacing={2} style={{width: "25%", margin:"0 auto 2%"}}>
+        <Grid className="linksContainer release-hero__links tight-links" container spacing={2} style={{width: "25%", margin:"0 auto 2%"}}>
           <Grid item xs={12} sm={12} style={{padding: 0}}>
             <h2 style={{textAlign:"center", margin:"0 0 16px", fontWeight:"700"}}>Pensé - gen.wav</h2>
             {LINKS.filter((l) => l.href).map((l) => (
@@ -96,7 +96,7 @@ const PENSE = () => {
           <h2>Credits</h2>
           <h4>Pensé</h4>
           <p>Produced by <a href="https://www.instagram.com/gen.wav" target="_blank" rel="noopener noreferrer">gen.wav</a> &amp; <a href="https://www.instagram.com/xaviermderio/" target="_blank" rel="noopener noreferrer">Xideral</a></p>
-          <p>Cover art by <a href="https://www.instagram.com/dizzy_smarp/" target="_blank" rel="noopener noreferrer">Dizzy Smarp</a></p>
+          <p>Cover art by <a href="https://instagram.com/teenager_panda" target="_blank" rel="noopener noreferrer">Teenager Panda</a></p>
         </div>
       </div>
 
