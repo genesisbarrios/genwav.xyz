@@ -89,13 +89,15 @@ const PENSE = () => {
       )}
       </div>
 
-      <iframe id="NEWVideo" style={{display:"block", margin:"0 auto 3%", maxWidth:"100%"}} width="50%" height="415" src="https://www.youtube.com/embed/xdy6GfV0n6M" title="Pensé - gen.wav Official Music Video" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+      <div className="release-media">
+        <iframe id="NEWVideo" style={{display:"block", margin:"0 auto 3%", maxWidth:"100%"}} width="50%" height="415" src="https://www.youtube.com/embed/xdy6GfV0n6M" title="Pensé - gen.wav Official Music Video" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 
-      <div className="aboutNEW" style={{marginBottom:"3%"}}>
-        <h2>Credits</h2>
-        <h4>Pensé</h4>
-        <p>Produced by <a href="https://www.instagram.com/gen.wav" target="_blank" rel="noopener noreferrer">gen.wav</a> &amp; <a href="https://www.instagram.com/xaviermderio/" target="_blank" rel="noopener noreferrer">Xideral</a></p>
-        <p>Cover art by <a href="https://www.instagram.com/dizzy_smarp/" target="_blank" rel="noopener noreferrer">Dizzy Smarp</a></p>
+        <div className="aboutNEW" style={{marginBottom:"3%"}}>
+          <h2>Credits</h2>
+          <h4>Pensé</h4>
+          <p>Produced by <a href="https://www.instagram.com/gen.wav" target="_blank" rel="noopener noreferrer">gen.wav</a> &amp; <a href="https://www.instagram.com/xaviermderio/" target="_blank" rel="noopener noreferrer">Xideral</a></p>
+          <p>Cover art by <a href="https://www.instagram.com/dizzy_smarp/" target="_blank" rel="noopener noreferrer">Dizzy Smarp</a></p>
+        </div>
       </div>
 
       <div

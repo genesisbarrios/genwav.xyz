@@ -517,6 +517,26 @@ button.legend{
   /* just the art and the links (no video): links centered beside the art */
   .release-hero--single { grid-template-areas: "cover links"; }
   .release-hero--single .release-hero__links { align-self: center !important; }
+  /* Video on the left, credits on the right */
+  .release-media {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4%;
+    align-items: center;
+    width: 90%;
+    margin: 0 auto 3%;
+  }
+  .release-media #NEWVideo {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    margin: 0 !important;
+  }
+  .release-media .aboutNEW {
+    width: 100%;
+    margin: 0 !important;
+    padding-top: 0;
+  }
   /* a video and credits (no about text): credits sit beside the video */
   .release-hero--credits { grid-template-areas: "cover links" "video credits"; }
   .release-hero__credits {
