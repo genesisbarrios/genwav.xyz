@@ -392,6 +392,22 @@ button.legend{
     height:32px;
   }
 
+  /* Video frame fits the video (no black bars), credits evenly spaced
+     between it and the newsletter */
+  .release-media #NEWVideo{
+    width:90% !important;
+    height:auto !important;
+    aspect-ratio:16 / 9;
+    margin:0 auto 28px !important;
+  }
+  .release-media .aboutNEW{
+    padding-top:0;
+    margin:0 auto 28px !important;
+  }
+  .release-media .aboutNEW h2{
+    margin-top:0;
+  }
+
   .logo-row {
     gap: 12px;
   }
