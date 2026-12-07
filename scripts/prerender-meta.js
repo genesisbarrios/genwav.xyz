@@ -96,7 +96,7 @@ const ROUTES = {
   "/KEEPGRINDING": release("KEEP GRINDIN (SYRE)", "gen.wav", "KEEPGRINDING"),
   "/syre": { alias: "/KEEPGRINDING" },
   "/RUNAWAY": release("Run Away", "gen.wav", "RUNAWAY", {
-    description: "Pre-save Run Away, the new single by gen.wav, a trans Cuban-Nicaraguan-American singer, multi-instrumentalist, and producer from Miami.",
+    description: "Run Away, the new single by gen.wav, a trans Cuban-Nicaraguan-American singer, multi-instrumentalist, and producer from Miami.",
   }),
   "/runaway": { alias: "/RUNAWAY" },
   "/PENSE": release("Pensé", "gen.wav", "PENSE", {

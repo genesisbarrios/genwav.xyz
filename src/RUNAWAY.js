@@ -43,7 +43,7 @@ const RUNAWAY = () => {
       <div class="wrapper">
           <MetaTags>
             <title>Run Away | gen.wav</title>
-            <meta id="meta-description" name="description" content="Pre-save Run Away by gen.wav" />
+            <meta id="meta-description" name="description" content="Listen to Run Away by gen.wav" />
             <meta id="og-title" property="og:title" content="Run Away - gen.wav" />
             <meta id="og-image" property="og:image" content="https://genwav.xyz/og/RUNAWAY.jpg" />
           </MetaTags>
@@ -203,7 +203,7 @@ const RUNAWAY = () => {
           `}
         </style>
         <div className="cardHeader">
-          <iframe src="https://influanto.com/embed/newsletter/gen.wav" width="100%" height="440" style={{border:"none", maxWidth:"100%"}} title="Pre-save Run Away"></iframe>
+          <iframe src="https://influanto.com/embed/newsletter/gen.wav" width="100%" height="440" style={{border:"none", maxWidth:"100%"}} title="gen.wav newsletter"></iframe>
         </div>
       </div>
     </div>
