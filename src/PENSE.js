@@ -5,7 +5,7 @@ import MetaTags from 'react-meta-tags';
 import { trackReleasePageView } from "./MetaPixel";
 import { InstagramLogo, TwitterLogo, TiktokLogo, SoundcloudLogo, DiscordLogo, SpotifyLogo, AppleLogo, YoutubeLogo, TidalLogo, AmazonLogo } from "@phosphor-icons/react";
 
-// Pre-save page for Pensé (out Nov 27, 2026): cover and pre-save sign-up.
+// Release page for Pensé: cover, streaming links and newsletter sign-up.
 
 // Streaming links, filled in once Pensé is out. Hidden until LINKS_LIVE is true.
 const LINKS_LIVE = true;
@@ -40,7 +40,7 @@ const PENSE = () => {
       <div class="wrapper">
           <MetaTags>
             <title>Pensé | gen.wav</title>
-            <meta id="meta-description" name="description" content="Pre-save Pensé by gen.wav, out November 27" />
+            <meta id="meta-description" name="description" content="Listen to Pensé by gen.wav, out now" />
             <meta id="og-title" property="og:title" content="Pensé - gen.wav" />
             <meta id="og-image" property="og:image" content="https://genwav.xyz/og/PENSE.jpg" />
           </MetaTags>
@@ -118,7 +118,7 @@ const PENSE = () => {
           `}
         </style>
         <div className="cardHeader">
-          <iframe src="https://influanto.com/embed/newsletter/gen.wav" width="100%" height="440" style={{border:"none", maxWidth:"100%"}} title="Pre-save Pensé"></iframe>
+          <iframe src="https://influanto.com/embed/newsletter/gen.wav" width="100%" height="440" style={{border:"none", maxWidth:"100%"}} title="gen.wav newsletter"></iframe>
         </div>
       </div>
     </div>

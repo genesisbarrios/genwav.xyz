@@ -100,7 +100,7 @@ const ROUTES = {
   }),
   "/runaway": { alias: "/RUNAWAY" },
   "/PENSE": release("Pensé", "gen.wav", "PENSE", {
-    description: "Pre-save Pensé, the new single by gen.wav, out November 27. gen.wav is a trans Cuban-Nicaraguan-American singer, multi-instrumentalist, and producer from Miami.",
+    description: "Pensé, the new single by gen.wav, out now. gen.wav is a trans Cuban-Nicaraguan-American singer, multi-instrumentalist, and producer from Miami.",
   }),
   "/pense": { alias: "/PENSE" },
   "/CACHUMBAMBE": release("Cachumbambé", "El Igor, gen.wav", "CACHUMBAMBE"),
