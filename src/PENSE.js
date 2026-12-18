@@ -5,6 +5,7 @@ import MetaTags from 'react-meta-tags';
 import { trackReleasePageView } from "./MetaPixel";
 import { InstagramLogo, TwitterLogo, TiktokLogo, SoundcloudLogo, DiscordLogo, SpotifyLogo, AppleLogo, YoutubeLogo, TidalLogo, AmazonLogo } from "@phosphor-icons/react";
 
+import MusoLogo from "./MusoLogo";
 // Release page for Pensé: cover, streaming links and newsletter sign-up.
 
 // Streaming links, filled in once Pensé is out. Hidden until LINKS_LIVE is true.
@@ -164,6 +165,11 @@ const PENSE = () => {
                 <div style={{display:"inline"}}>
                   <a target="_blank" rel="noopener noreferrer" href="https://discord.com/invite/2MdNjbHnBR" style={{textDecoration:"none"}}>
                     <DiscordLogo style={{color: 'purple'}} size={20}></DiscordLogo>
+                  </a>
+                </div>
+                <div style={{display:"inline"}}>
+                  <a target="_blank" rel="noopener noreferrer" href="https://muso.ai/s/p7ddm92Wh1k1Hja5tOkIcZ2" style={{textDecoration:"none"}} aria-label="Muso">
+                    <MusoLogo style={{color: 'white'}} size={20}></MusoLogo>
                   </a>
                 </div>
               </div>

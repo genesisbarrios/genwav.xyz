@@ -6,6 +6,7 @@ import MetaTags from 'react-meta-tags';
 import { trackReleasePageView } from "./MetaPixel";
 import { InstagramLogo, TwitterLogo, TiktokLogo, SoundcloudLogo, DiscordLogo, SpotifyLogo, AppleLogo, YoutubeLogo, TidalLogo, AmazonLogo } from "@phosphor-icons/react";
 
+import MusoLogo from "./MusoLogo";
 // The YouTube video goes live Nov 5, 2026 at 12:00 PM Eastern; hidden until then
 const VIDEO_LIVE_AT = new Date("2026-11-05T12:00:00-05:00").getTime();
 
@@ -249,6 +250,11 @@ const RUNAWAY = () => {
                 <div style={{display:"inline"}}>
                   <a target="_blank" href="https://discord.com/invite/2MdNjbHnBR" style={{textDecoration:"none"}}>
                     <DiscordLogo style={{color: 'purple'}} size={20}></DiscordLogo>
+                  </a>
+                </div>
+                <div style={{display:"inline"}}>
+                  <a target="_blank" rel="noopener noreferrer" href="https://muso.ai/s/p7ddm92Wh1k1Hja5tOkIcZ2" style={{textDecoration:"none"}} aria-label="Muso">
+                    <MusoLogo style={{color: 'white'}} size={20}></MusoLogo>
                   </a>
                 </div>
               </div>

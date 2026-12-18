@@ -612,3 +612,22 @@ button.legend{
     object-fit: contain;
   }
 }
+
+/* Social icon rows: icons shrink to fit instead of overflowing the column */
+#socials, .epk-socials {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+#socials > div, .epk-socials > div {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+#socials a, .epk-socials a {
+  display: block;
+}
+#socials svg, .epk-socials svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}

@@ -3,6 +3,7 @@ import Grid from '@material-ui/core/Grid';
 import './styles.css';
 import { InstagramLogo, PatreonLogo, TwitterLogo, TiktokLogo, SoundcloudLogo, DiscordLogo, SpotifyLogo, AppleLogo, YoutubeLogo } from "@phosphor-icons/react";
 
+import MusoLogo from "./MusoLogo";
 const NEWSLETTER = () => {
   useEffect(() => {
     document.title = "gen.wav | Newsletter";
@@ -86,6 +87,11 @@ const NEWSLETTER = () => {
                 <div style={{ display: "inline" }}>
                   <a target="_blank" href="https://patreon.com/genwav?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink" style={{ textDecoration: "none" }}>
                     <PatreonLogo style={{ color: 'white' }} size={20}></PatreonLogo>
+                  </a>
+                </div>
+                <div style={{display:"inline"}}>
+                  <a target="_blank" rel="noopener noreferrer" href="https://muso.ai/s/p7ddm92Wh1k1Hja5tOkIcZ2" style={{textDecoration:"none"}} aria-label="Muso">
+                    <MusoLogo style={{color: 'white'}} size={20}></MusoLogo>
                   </a>
                 </div>
               </div>

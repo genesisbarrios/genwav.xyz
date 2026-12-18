@@ -16,6 +16,7 @@ import axios from "axios";
 import { trackReleasePageView, trackMerchClick, trackStreamingClick } from "./MetaPixel";
 import useEmblaCarousel from 'embla-carousel-react'
 
+import MusoLogo from "./MusoLogo";
 const GENESIS = (props) => {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
@@ -488,6 +489,11 @@ const GENESIS = (props) => {
                       <PatreonLogo style={{color: 'white'}} size={20}></PatreonLogo>
                     </a>
                   </div>
+                 <div style={{display:"inline"}}>
+                   <a target="_blank" rel="noopener noreferrer" href="https://muso.ai/s/p7ddm92Wh1k1Hja5tOkIcZ2" style={{textDecoration:"none"}} aria-label="Muso">
+                     <MusoLogo style={{color: 'white'}} size={20}></MusoLogo>
+                   </a>
+                 </div>
               </div>
             </Grid>
           </Grid>

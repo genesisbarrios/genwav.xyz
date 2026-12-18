@@ -34,6 +34,7 @@ import { Mail, Mail2, CdMusic, cdMusicData, MediaVideo, mediaVideoData, Mic } fr
 import { GlobeSimple, InstagramLogo, TwitterLogo, TiktokLogo, SoundcloudLogo, DiscordLogo, SpotifyLogo, AppleLogo, YoutubeLogo, GithubLogo  } from "@phosphor-icons/react";
 import axios from "axios"; 
 
+import MusoLogo from "./MusoLogo";
 const LIVE_PERFORMANCES = [
   { name: "Dolphin Mall", city: "Miami, FL", year: "2026" },
   { name: "The Sound Library", city: "Miami, FL", year: "2026" },
@@ -183,6 +184,11 @@ const EPK = (props) => {
                 <div style={{display:"inline"}}>
                   <a target="_blank" href="https://discord.com/invite/2MdNjbHnBR" style={{textDecoration:"none"}}>
                     <DiscordLogo style={{color: 'purple'}} size={25}></DiscordLogo>
+                  </a>
+                </div>
+                <div style={{display:"inline"}}>
+                  <a target="_blank" rel="noopener noreferrer" href="https://muso.ai/s/p7ddm92Wh1k1Hja5tOkIcZ2" style={{textDecoration:"none"}} aria-label="Muso">
+                    <MusoLogo style={{color: 'white'}} size={25}></MusoLogo>
                   </a>
                 </div>
               </div>

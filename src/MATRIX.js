@@ -37,6 +37,7 @@ import { GlobeSimple, InstagramLogo, TwitterLogo, TiktokLogo, SoundcloudLogo, Di
 import axios from "axios"; 
 import { trackReleasePageView, trackMerchClick, trackStreamingClick } from "./MetaPixel";
 
+import MusoLogo from "./MusoLogo";
 const MATRIX = (props) => {
   const [message, setMessage] = useState("");
   const [alert, setAlert] = useState("");
@@ -289,6 +290,11 @@ const MATRIX = (props) => {
                 <div style={{display:"inline"}}>
                   <a target="_blank" href="https://discord.com/invite/2MdNjbHnBR" style={{textDecoration:"none"}}>
                     <DiscordLogo style={{color: 'purple'}} size={20}></DiscordLogo>
+                  </a>
+                </div>
+                <div style={{display:"inline"}}>
+                  <a target="_blank" rel="noopener noreferrer" href="https://muso.ai/s/p7ddm92Wh1k1Hja5tOkIcZ2" style={{textDecoration:"none"}} aria-label="Muso">
+                    <MusoLogo style={{color: 'white'}} size={20}></MusoLogo>
                   </a>
                 </div>
               </div>
