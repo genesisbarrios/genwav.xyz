@@ -1,0 +1,187 @@
+import { useEffect, useMemo, useState } from "react";
+import "./MusoCredits.css";
+
+// gen.wav's verified credits and chart rankings, pulled live from Muso.AI.
+const MUSO_PROFILE_ID = "fb018981-8ec2-4e04-baf0-76e50250d9a4";
+const MUSO_PROFILE_URL = `https://muso.ai/profile/${MUSO_PROFILE_ID}/credits`;
+const MUSO_API = `https://api.platform.muso.ai/embed/v1/profile/${MUSO_PROFILE_ID}`;
+const PAGE_SIZE = 50; // Muso's max page size
+
+// Muso publishable key (mpk_…): read-only and meant to be public, so it's fine
+// in the browser bundle. REACT_APP_MUSO_KEY overrides it.
+const MUSO_KEY = process.env.REACT_APP_MUSO_KEY || "mpk_84d8203c3722048678488f4d8b31ca1ea35d69e0";
+
+// Total streams across every placement. Muso's public API and Spotify's API don't
+// expose play counts, so this is entered by hand (from Spotify for Artists /
+// distributor reports). Leave null to hide the stat.
+const TOTAL_STREAMS = null;
+const formatStreams = (n) =>
+  n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "")}M+` : n >= 1e3 ? `${Math.floor(n / 1e3)}K+` : `${n}`;
+
+const ROLE_LABELS = {
+  Producer: "Producer",
+  Mixing: "Mixing",
+  Mastering: "Mastering",
+  Engineer: "Recording",
+  Composer: "Composer",
+  Lyricist: "Lyricist",
+  "Primary Artist": "Artist",
+  "Featured Artist": "Featured",
+};
+
+const FILTERS = [
+  { key: "all", label: "All", match: () => true },
+  { key: "producer", label: "Producer", match: (r) => r.includes("Producer") },
+  { key: "mixing", label: "Mixing & Mastering", match: (r) => r.includes("Mixing") || r.includes("Mastering") },
+  { key: "engineer", label: "Recording", match: (r) => r.includes("Engineer") },
+  { key: "songwriter", label: "Songwriter", match: (r) => r.includes("Composer") || r.includes("Lyricist") },
+  { key: "artist", label: "Artist", match: (r) => r.includes("Primary Artist") || r.includes("Featured Artist") },
+];
+
+async function musoGet(path) {
+  const res = await fetch(`${MUSO_API}${path}`, { headers: { "x-api-key": MUSO_KEY, accept: "application/json" } });
+  if (!res.ok) throw new Error(`Muso ${res.status}`);
+  return (await res.json()).data;
+}
+
+async function loadAllCredits() {
+  const all = [];
+  for (let page = 0; page < 10; page++) {
+    const data = await musoGet(`/credits?limit=${PAGE_SIZE}&offset=${page * PAGE_SIZE}`);
+    all.push(...(data.items || []));
+    if (!data.items || !data.items.length || all.length >= data.totalCount) break;
+  }
+  return all;
+}
+
+const rolesOf = (c) => c.credits.map((r) => r.child);
+const linkFor = (c) =>
+  c.track.spotifyId ? `https://open.spotify.com/track/${c.track.spotifyId}` : `https://muso.ai/track/${c.track.id}`;
+
+// Muso chart rankings, best (smallest "top %") first.
+const rankLabel = (c) => `Top ${c.percentage}% ${c.chartName}`;
+
+export default function MusoCredits() {
+  const [credits, setCredits] = useState(null);
+  const [profile, setProfile] = useState(null);
+  const [charts, setCharts] = useState([]);
+  const [failed, setFailed] = useState(false);
+  const [filter, setFilter] = useState("all");
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([
+      loadAllCredits(),
+      musoGet("").catch(() => null),
+      musoGet("/charts").catch(() => []),
+    ])
+      .then(([items, prof, ch]) => {
+        if (cancelled) return;
+        items.sort((a, b) => (b.releaseDate || "").localeCompare(a.releaseDate || ""));
+        setCredits(items);
+        setProfile(prof);
+        setCharts((ch || []).filter((c) => c.percentage).sort((a, b) => a.percentage - b.percentage));
+      })
+      .catch(() => !cancelled && setFailed(true));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const counts = useMemo(() => {
+    const out = {};
+    for (const f of FILTERS) out[f.key] = (credits || []).filter((c) => f.match(rolesOf(c))).length;
+    return out;
+  }, [credits]);
+
+  const filtered = useMemo(() => {
+    const f = FILTERS.find((x) => x.key === filter);
+    return (credits || []).filter((c) => f.match(rolesOf(c)));
+  }, [credits, filter]);
+
+  const viewAll = (
+    <a href={MUSO_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="gw-muso-cta">
+      View all credits on Muso.AI →
+    </a>
+  );
+
+  if (failed) {
+    return (
+      <div className="gw-muso gw-muso--fallback">
+        <p>Verified production, engineering, mixing and songwriting credits.</p>
+        {viewAll}
+      </div>
+    );
+  }
+
+  return (
+    <div className="gw-muso">
+      {TOTAL_STREAMS && (
+        <div className="gw-muso-streams">
+          <span className="gw-muso-streams-num">{formatStreams(TOTAL_STREAMS)}</span>
+          <span className="gw-muso-label">Total streams across all placements</span>
+        </div>
+      )}
+
+      <div className="gw-muso-stats">
+        <div><span className="gw-muso-num">{profile?.creditCount ?? credits?.length ?? "—"}</span><span className="gw-muso-label">Verified credits</span></div>
+        <div><span className="gw-muso-num">{profile?.collaboratorsCount ?? "—"}</span><span className="gw-muso-label">Collaborators</span></div>
+        <div><span className="gw-muso-num">{credits ? counts.producer : "—"}</span><span className="gw-muso-label">Productions</span></div>
+        <div><span className="gw-muso-num">{credits ? counts.mixing : "—"}</span><span className="gw-muso-label">Mixes &amp; masters</span></div>
+      </div>
+
+      {charts.length > 0 && (
+        <div className="gw-muso-ranks" aria-label="Muso.AI chart rankings">
+          {charts.map((c) => (
+            <span key={c.chartName} className="gw-muso-rank" title={`#${c.position.toLocaleString()} on Muso.AI's ${c.chartName} chart`}>
+              {rankLabel(c)}
+            </span>
+          ))}
+        </div>
+      )}
+
+      <div className="gw-muso-filters" role="tablist" aria-label="Filter credits by role">
+        {FILTERS.filter((f) => f.key === "all" || !credits || counts[f.key] > 0).map((f) => (
+          <button
+            key={f.key}
+            type="button"
+            role="tab"
+            aria-selected={filter === f.key}
+            className={`gw-muso-chip${filter === f.key ? " is-active" : ""}`}
+            onClick={() => setFilter(f.key)}
+          >
+            {f.label}
+            {credits && <span className="gw-muso-chip-count">{counts[f.key]}</span>}
+          </button>
+        ))}
+      </div>
+
+      <div className="gw-muso-grid" aria-busy={!credits}>
+        {!credits
+          ? Array.from({ length: 6 }).map((_, i) => <div key={i} className="gw-muso-card gw-muso-card--loading" />)
+          : filtered.map((c, i) => {
+              const roles = Array.from(new Set(rolesOf(c).map((r) => ROLE_LABELS[r]).filter(Boolean)));
+              const artists = c.artists.map((a) => a.name).join(", ");
+              return (
+                <a key={`${c.track.id}-${i}`} href={linkFor(c)} target="_blank" rel="noopener noreferrer" className="gw-muso-card" title={`${c.track.title} — ${artists}`}>
+                  <div className="gw-muso-art">
+                    {c.album.albumArt ? <img src={c.album.albumArt} alt={c.album.title || c.track.title} loading="lazy" /> : <span aria-hidden="true">♪</span>}
+                  </div>
+                  <div className="gw-muso-info">
+                    <span className="gw-muso-title">{c.track.title}</span>
+                    <span className="gw-muso-artists">{artists}</span>
+                    <span className="gw-muso-roles">
+                      {roles.map((r) => <span key={r} className="gw-muso-role">{r}</span>)}
+                    </span>
+                    {c.releaseDate && <span className="gw-muso-year">{c.releaseDate.slice(0, 4)}</span>}
+                  </div>
+                </a>
+              );
+            })}
+      </div>
+
+      <div className="gw-muso-actions">{viewAll}</div>
+      <p className="gw-muso-source">Credits verified by Muso.AI</p>
+    </div>
+  );
+}

@@ -18,6 +18,7 @@ import axios from "axios";
 import {Card, CardContent, div, Paper} from "@material-ui/core";
 
 import MusoLogo from "./MusoLogo";
+import MusoCredits from "./MusoCredits";
 const GenWavOS = (props) => {
   const [showModal, toggleShowModal] = React.useState(true);
   const handleOpenModal = () => toggleShowModal(true);
@@ -259,6 +260,13 @@ const GenWavOS = (props) => {
               <div className="card" style={{width:'90%', minHeight: '200px', margin:"5% 0"}}>
                  <iframe src="https://influanto.com/embed/newsletter/gen.wav" width="100%" height="440" style={{border:"none", maxWidth:"100%"}} title="Newsletter signup"></iframe>
               </div>
+
+              <Card className="card" style={{width:'90%', minHeight: '200px'}}>
+              <div className="cardHeader"><MusoLogo style={{color: 'white'}} size={20}></MusoLogo> Credits</div>
+                  <CardContent>
+                    <MusoCredits />
+                  </CardContent>
+              </Card>
 
               <Card className="card" style={{width:'90%', minHeight: '200px', marginTop:"5%"}}>
               <div className="cardHeader"><img src="https://raw.githubusercontent.com/React95/React95/40e774b5e208822d206d9f6bc202ec1d7c3b0680/packages/icons/src/icons/wangimg_130.ico" width="20px"></img> Gallery</div>
