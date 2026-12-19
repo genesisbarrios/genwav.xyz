@@ -26,14 +26,20 @@ const TUCALOR = () => {
       <div class="wrapper">
           <MetaTags>
             <title>Tu Calor | gen.wav</title>
-            <meta id="meta-description" name="description" content="Pre-save Tu Calor by gen.wav, Qil" />
-            <meta id="og-title" property="og:title" content="Tu Calor - gen.wav, Qil" />
-            <meta id="og-image" property="og:image" content="https://genwav.xyz/og/genwav.jpg" />
+            <meta id="meta-description" name="description" content="Pre-save Tu Calor by gen.wav & Qil" />
+            <meta id="og-title" property="og:title" content="Tu Calor - gen.wav & Qil" />
+            <meta id="og-image" property="og:image" content="https://genwav.xyz/og/TUCALOR.jpg" />
           </MetaTags>
         </div>
-    <div style={{ textAlign: "center", paddingTop: "3%" }}>
+    <div style={{ textAlign: "center" }}>
+      <div id="NEWImageDiv">
+        <img
+          src="/TUCALOR/tucalorart.jpg"
+          alt="Tu Calor by gen.wav & Qil cover art" type="img"
+          style={{ height: "auto", width: "100%", maxWidth: "min(320px, 70%)", objectFit: "cover", margin: "2% 0", borderRadius:"15px"}}></img>
+      </div>
 
-      <h3 style={{margin:"0 0 10px", fontWeight:"600"}}>Tu Calor - gen.wav, Qil</h3>
+      <h3 style={{margin:"0 0 10px", fontWeight:"600"}}>Tu Calor - gen.wav & <a href="https://www.instagram.com/qillionaire_/" target="_blank" rel="noopener noreferrer" style={{color:"inherit"}}>Qil</a></h3>
 
       <p style={{margin:"0 0 2%", fontWeight:"400", fontSize:"1em"}}>
         Sign up to pre-save
