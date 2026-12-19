@@ -59,7 +59,7 @@ const TUCALOR = () => {
         /* Mobile: same sizing as before, stacked */
         @media (max-width: 768px) {
           .tc-main { flex-direction: column; gap: 0; padding: 0; min-height: 0; }
-          .tc-cover { width: 100%; max-width: min(320px, 70%); margin: 2% 0; aspect-ratio: auto; }
+          .tc-cover { width: 30%; max-width: 30%; margin: 2% 0; aspect-ratio: auto; }
           .tc-side { width: 80%; }
           .tc-title { margin: 0 0 2%; font-size: 1em; }
           .tc-card iframe { height: 440px; }
