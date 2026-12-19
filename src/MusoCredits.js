@@ -32,7 +32,7 @@ const ROLE_LABELS = {
 const FILTERS = [
   { key: "all", label: "All", match: () => true },
   { key: "producer", label: "Producer", match: (r) => r.includes("Producer") },
-  { key: "mixing", label: "Mixing & Mastering", match: (r) => r.includes("Mixing") || r.includes("Mastering") },
+  { key: "mixing", label: "Mix & Master", match: (r) => r.includes("Mixing") || r.includes("Mastering") },
   { key: "engineer", label: "Recording", match: (r) => r.includes("Engineer") },
   { key: "songwriter", label: "Songwriter", match: (r) => r.includes("Composer") || r.includes("Lyricist") },
   { key: "artist", label: "Artist", match: (r) => r.includes("Primary Artist") || r.includes("Featured Artist") },
@@ -59,7 +59,11 @@ const linkFor = (c) =>
   c.track.spotifyId ? `https://open.spotify.com/track/${c.track.spotifyId}` : `https://muso.ai/track/${c.track.id}`;
 
 // Muso chart rankings, best (smallest "top %") first.
-const rankLabel = (c) => `Top ${c.percentage}% ${c.chartName}`;
+// Short names so the tags fit on two rows: "Mastering Engineers" -> "Mastering", "Producers" -> "Producer"
+const shortChart = (name) => name.replace(/^(Mixing|Mastering) Engineers?$/i, "$1").replace(/s$/i, "");
+// Lay tags out in exactly two rows
+const twoRows = (n) => ({ gridTemplateColumns: `repeat(${Math.max(1, Math.ceil(n / 2))}, minmax(0, 1fr))` });
+const rankLabel = (c) => `Top ${c.percentage}% ${shortChart(c.chartName)}`;
 
 export default function MusoCredits() {
   const [credits, setCredits] = useState(null);
@@ -99,6 +103,8 @@ export default function MusoCredits() {
     return (credits || []).filter((c) => f.match(rolesOf(c)));
   }, [credits, filter]);
 
+  const visibleFilters = FILTERS.filter((f) => f.key === "all" || !credits || counts[f.key] > 0);
+
   const viewAll = (
     <a href={MUSO_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="gw-muso-cta">
       View all credits on Muso.AI →
@@ -131,7 +137,7 @@ export default function MusoCredits() {
       </div>
 
       {charts.length > 0 && (
-        <div className="gw-muso-ranks" aria-label="Muso.AI chart rankings">
+        <div className="gw-muso-ranks" aria-label="Muso.AI chart rankings" style={twoRows(charts.length)}>
           {charts.map((c) => (
             <span key={c.chartName} className="gw-muso-rank" title={`#${c.position.toLocaleString()} on Muso.AI's ${c.chartName} chart`}>
               {rankLabel(c)}
@@ -140,8 +146,8 @@ export default function MusoCredits() {
         </div>
       )}
 
-      <div className="gw-muso-filters" role="tablist" aria-label="Filter credits by role">
-        {FILTERS.filter((f) => f.key === "all" || !credits || counts[f.key] > 0).map((f) => (
+      <div className="gw-muso-filters" role="tablist" aria-label="Filter credits by role" style={twoRows(visibleFilters.length)}>
+        {visibleFilters.map((f) => (
           <button
             key={f.key}
             type="button"

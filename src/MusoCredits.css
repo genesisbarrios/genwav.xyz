@@ -1,20 +1,20 @@
 /* Muso.AI credits inside the neon blue "Credits" card on /OS. */
-.gw-muso { color: #fff; padding: 0.25rem 0.5rem 0.5rem; display: flex; flex-direction: column; }
+.gw-muso { container-type: inline-size; color: #fff; padding: 0.25rem 0.5rem 0.5rem; display: flex; flex-direction: column; }
 .gw-muso--fallback { text-align: center; padding: 1rem; gap: 0.75rem; align-items: center; }
 .gw-muso-streams { text-align: center; margin: 0.5rem 0 0.25rem; }
 .gw-muso-streams-num { display: block; color: #73ecff; font-size: 3rem; font-weight: 800; line-height: 1; text-shadow: 0 0 16px rgba(115, 236, 255, 0.7); }
 .gw-muso-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; text-align: center; margin: 0.5rem 0 0.75rem; }
 .gw-muso-num { display: block; color: #73ecff; font-size: 1.8rem; font-weight: 700; line-height: 1; text-shadow: 0 0 10px rgba(115, 236, 255, 0.6); }
 .gw-muso-label { display: block; color: #aaa; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.3rem; }
-.gw-muso-ranks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-bottom: 0.75rem; }
-.gw-muso-rank { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 999px; color: #060606; background: #73ecff; box-shadow: 0 0 10px rgba(115, 236, 255, 0.55); }
-.gw-muso-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; margin-bottom: 0.75rem; }
-.gw-muso-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid #73ecff; background: transparent; color: #73ecff; font-family: inherit; font-size: 0.8rem; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+.gw-muso-ranks { display: grid; gap: 0.3rem; margin-bottom: 0.6rem; }
+.gw-muso-rank { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; text-align: center; line-height: 1.25; display: flex; align-items: center; justify-content: center; padding: 0.25rem 0.45rem; border-radius: 10px; color: #060606; background: #73ecff; box-shadow: 0 0 10px rgba(115, 236, 255, 0.55); }
+.gw-muso-filters { display: grid; gap: 0.3rem; margin-bottom: 0.6rem; }
+.gw-muso-chip { display: flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.6rem; border-radius: 999px; border: 1px solid #73ecff; background: transparent; color: #73ecff; font-family: inherit; font-size: 0.75rem; justify-content: center; white-space: nowrap; min-width: 0; overflow: hidden; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
 .gw-muso-chip:hover { background: rgba(115, 236, 255, 0.12); }
 .gw-muso-chip.is-active { background: #73ecff; color: #060606; }
 .gw-muso-chip-count { font-size: 0.7rem; opacity: 0.75; }
 /* Compact rows that scroll inside a fixed-height box. */
-.gw-muso-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); grid-auto-rows: 68px; gap: 0.5rem; max-height: 440px; overflow-y: auto; overscroll-behavior: contain; padding-right: 0.3rem; scrollbar-color: #73ecff transparent; scrollbar-width: thin; }
+.gw-muso-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); grid-auto-rows: 68px; gap: 0.5rem; max-height: 300px; overflow-y: auto; overscroll-behavior: contain; padding-right: 0.3rem; scrollbar-color: #73ecff transparent; scrollbar-width: thin; }
 .gw-muso-grid::-webkit-scrollbar { width: 6px; }
 .gw-muso-grid::-webkit-scrollbar-thumb { background: #73ecff; border-radius: 3px; }
 .gw-muso-card { display: flex; height: 68px; background: #111; border: 1px solid #222; border-radius: 10px; overflow: hidden; color: #fff; text-decoration: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
@@ -33,10 +33,14 @@
 .gw-muso-cta { display: inline-block; padding: 0.6rem 1.5rem; border-radius: 999px; background: #73ecff; color: #060606; font-weight: 700; font-size: 0.85rem; text-decoration: none; box-shadow: 0 0 14px rgba(115, 236, 255, 0.5); }
 .gw-muso-cta:hover { color: #060606; filter: brightness(1.1); }
 .gw-muso-source { text-align: center; color: #666; font-size: 0.7rem; margin: 0.5rem 0 0; }
-@media (max-width: 640px) {
+/* Compact layout whenever the card itself is narrow (phones, or the narrow column on tablets) */
+@container (max-width: 340px) {
+  .gw-muso-stats { grid-template-columns: repeat(2, 1fr); row-gap: 0.7rem; }
   .gw-muso-num { font-size: 1.3rem; }
   .gw-muso-label { font-size: 0.55rem; }
-  .gw-muso-grid { grid-template-columns: 1fr; max-height: 380px; }
-  .gw-muso-chip { font-size: 0.7rem; padding: 0.22rem 0.55rem; }
-  .gw-muso-rank { font-size: 0.62rem; padding: 0.25rem 0.55rem; }
+  .gw-muso-grid { grid-template-columns: 1fr; max-height: 228px; }
+  .gw-muso-chip { font-size: 0.62rem; padding: 0.18rem 0.45rem; gap: 0.2rem; }
+  .gw-muso-chip-count { font-size: 0.58rem; }
+  .gw-muso-rank { font-size: 0.52rem; letter-spacing: 0.02em; padding: 0.2rem 0.4rem; }
+  .gw-muso-ranks, .gw-muso-filters { gap: 0.25rem; }
 }
