@@ -44,6 +44,7 @@ const WORLD = lazy(() => import("./WORLD"));
 const EmailTemplate = lazy(() => import("./EmailTemplate"));
 const MATRIX = lazy(() => import("./MATRIX"));
 const RUNAWAY = lazy(() => import("./RUNAWAY"));
+const TUCALOR = lazy(() => import("./TUCALOR"));
 
 // Public ID (it's visible in page source anyway), kept here so it doesn't depend on Vercel env vars
 const META_PIXEL_ID = '1077030558456212';
@@ -241,6 +242,12 @@ const App = () => {
     );
   }
 
+  const TUCALORComponent = () => {
+    return (
+      <TUCALOR />
+    );
+  }
+
   const RUNAWAYComponent = () => {
     return (
       <RUNAWAY />
@@ -313,6 +320,7 @@ const App = () => {
           <Route path="/CAMBIE" element={<><Header /><CAMBIEComponent  /><Footer /></>} />
           <Route path="/PENSE" element={<><Header /><PENSEComponent  /><Footer /></>} />
           <Route path="/syre" element={<><Header /><KEEPGRINDINGComponent  /><Footer /></>} />
+          <Route path="/TUCALOR" element={<><Header /><TUCALORComponent  /><Footer /></>} />
           <Route path="/RUNAWAY" element={<><Header /><RUNAWAYComponent  /><Footer /></>} />
           <Route path="/MATRIX" element={<><Header /><MATRIXComponent  /><Footer /></>} />
           <Route path="/WORLD" element={<><Header /><WORLDComponent  /><Footer /></>} />
