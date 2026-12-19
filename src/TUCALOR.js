@@ -31,40 +31,59 @@ const TUCALOR = () => {
             <meta id="og-image" property="og:image" content="https://genwav.xyz/og/TUCALOR.jpg" />
           </MetaTags>
         </div>
-    <div style={{ textAlign: "center" }}>
-      <div id="NEWImageDiv">
-        <img
-          src="/TUCALOR/tucalorart.jpg"
-          alt="Tu Calor by gen.wav & Qil cover art" type="img"
-          style={{ height: "auto", width: "100%", maxWidth: "min(320px, 70%)", objectFit: "cover", margin: "2% 0", borderRadius:"15px"}}></img>
-      </div>
-
-      <h3 style={{margin:"0 0 2%", fontWeight:"600"}}>Tu Calor - gen.wav & <a href="https://www.instagram.com/qillionaire_/" target="_blank" rel="noopener noreferrer" style={{color:"inherit"}}>Qil</a></h3>
-
-      <div
-        className="card"
-        style={{
-          width: '40%',
-          minHeight: '200px',
-          margin: '0 auto',
-        }}
-      >
-        <style>
-          {`
-            @media (max-width: 768px) {
-              .card {
-                width: 80% !important;
-              }
-            }
-          `}
-        </style>
-        <div className="cardHeader">
-          <iframe src="https://influanto.com/embed/newsletter/gen.wav" width="100%" height="440" style={{border:"none", maxWidth:"100%"}} title="Pre-save Tu Calor"></iframe>
+    <style>
+      {`
+        /* Everything (cover, title, form, socials) fits in one screen */
+        .tc-main {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 4vw;
+          padding: 2vh 4vw 0;
+          box-sizing: border-box;
+          min-height: calc(100svh - 64px - 70px);
+        }
+        .tc-cover {
+          display: block;
+          width: min(40vw, calc(100svh - 200px), 520px);
+          height: auto;
+          aspect-ratio: 1 / 1;
+          object-fit: cover;
+          border-radius: 15px;
+        }
+        .tc-side { width: min(420px, 40vw); text-align: center; }
+        .tc-title { margin: 0 0 12px; font-weight: 600; }
+        .tc-card { width: 100% !important; margin: 0 auto; box-sizing: border-box; }
+        .tc-card iframe { display: block; height: 400px; }
+        .tc-socials { padding-top: 1vh !important; padding-bottom: 2vh !important; }
+        /* Mobile: same sizing as before, stacked */
+        @media (max-width: 768px) {
+          .tc-main { flex-direction: column; gap: 0; padding: 0; min-height: 0; }
+          .tc-cover { width: 100%; max-width: min(320px, 70%); margin: 2% 0; aspect-ratio: auto; }
+          .tc-side { width: 80%; }
+          .tc-title { margin: 0 0 2%; font-size: 1em; }
+          .tc-card iframe { height: 440px; }
+          .tc-socials { padding-top: 2% !important; padding-bottom: 5% !important; }
+        }
+      `}
+    </style>
+    <div className="tc-main">
+      <img
+        className="tc-cover"
+        src="/TUCALOR/tucalorart.jpg"
+        alt="Tu Calor by gen.wav & Qil cover art"
+      />
+      <div className="tc-side">
+        <h3 className="tc-title">Tu Calor - <a href="https://www.instagram.com/gen.wav/" target="_blank" rel="noopener noreferrer" style={{color:"inherit"}}>gen.wav</a> & <a href="https://www.instagram.com/qillionaire_/" target="_blank" rel="noopener noreferrer" style={{color:"inherit"}}>Qil</a></h3>
+        <div className="card tc-card">
+          <div className="cardHeader">
+            <iframe src="https://influanto.com/embed/newsletter/gen.wav" width="100%" style={{border:"none", maxWidth:"100%"}} title="Pre-save Tu Calor"></iframe>
+          </div>
         </div>
       </div>
     </div>
 
-      <Grid className="linksContainer" container spacing={3} style={{maxWidth: "35%", margin:"0 auto", paddingTop:"2%", paddingBottom:"5%"}}>
+      <Grid className="linksContainer tc-socials" container spacing={3} style={{maxWidth: "35%", margin:"0 auto"}}>
         <Grid item xs={12} sm={12}>
           <div id="socials" style={{paddingTop:"10px", display:"flex", justifyContent:"space-between"}}>
                 <div style={{display:"inline"}}>
