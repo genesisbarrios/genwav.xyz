@@ -11,12 +11,17 @@ const PAGE_SIZE = 50; // Muso's max page size
 // in the browser bundle. REACT_APP_MUSO_KEY overrides it.
 const MUSO_KEY = process.env.REACT_APP_MUSO_KEY || "mpk_84d8203c3722048678488f4d8b31ca1ea35d69e0";
 
-// Total streams across every placement. Muso's public API and Spotify's API don't
-// expose play counts, so this is entered by hand (from Spotify for Artists /
-// distributor reports). Leave null to hide the stat.
-const TOTAL_STREAMS = null;
-const formatStreams = (n) =>
-  n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "")}M+` : n >= 1e3 ? `${Math.floor(n / 1e3)}K+` : `${n}`;
+// Stream totals, added up by hand on 2026-12-20 (neither Muso's public API nor
+// Spotify's exposes play counts, so update these manually):
+// - Personal catalogue: Spotify plays on all Muso-credited tracks (~220K) +
+//   YouTube views on the Music page videos (~12K).
+// - Production catalogue: all of the above + YouTube views on placements
+//   (FARIANA ~21.3M, Sevdaliza "Alibi" ~287.5M).
+// Set STREAM_TOTALS to [] to hide them.
+const STREAM_TOTALS = [
+  { value: "230K+", label: "Artist" },
+  { value: "308M+", label: "Total" },
+];
 
 const ROLE_LABELS = {
   Producer: "Producer",
@@ -122,10 +127,14 @@ export default function MusoCredits() {
 
   return (
     <div className="gw-muso">
-      {TOTAL_STREAMS && (
-        <div className="gw-muso-streams">
-          <span className="gw-muso-streams-num">{formatStreams(TOTAL_STREAMS)}</span>
-          <span className="gw-muso-label">Total streams across all placements</span>
+      {STREAM_TOTALS.length > 0 && (
+        <div className="gw-muso-streams" aria-label="Total streams">
+          {STREAM_TOTALS.map((s) => (
+            <div key={s.label}>
+              <span className="gw-muso-streams-num">{s.value}</span>
+              <span className="gw-muso-label">{s.label} streams</span>
+            </div>
+          ))}
         </div>
       )}
 
