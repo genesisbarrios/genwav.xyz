@@ -19,6 +19,7 @@ import {Card, CardContent, div, Paper} from "@material-ui/core";
 
 import MusoLogo from "./MusoLogo";
 import MusoCredits from "./MusoCredits";
+import KeychainLink from "./KeychainLink";
 const GenWavOS = (props) => {
   const [showModal, toggleShowModal] = React.useState(true);
   const handleOpenModal = () => toggleShowModal(true);
@@ -260,6 +261,8 @@ const GenWavOS = (props) => {
               <div className="card" style={{width:'90%', minHeight: '200px', margin:"5% 0"}}>
                  <iframe src="https://influanto.com/embed/newsletter/gen.wav" width="100%" height="440" style={{border:"none", maxWidth:"100%"}} title="Newsletter signup"></iframe>
               </div>
+
+              <KeychainLink header="Merch" style={{width:'90%', marginBottom:"5%"}} />
 
               <Card className="card" style={{width:'90%', minHeight: '200px'}}>
               <div className="cardHeader"><MusoLogo style={{color: 'white'}} size={20}></MusoLogo> Credits</div>

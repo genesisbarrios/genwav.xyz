@@ -208,7 +208,7 @@ const RUNAWAY = () => {
           <iframe src="https://influanto.com/embed/newsletter/gen.wav" width="100%" height="440" style={{border:"none", maxWidth:"100%"}} title="gen.wav newsletter"></iframe>
         </div>
       </div>
-      <KeychainLink />
+      <KeychainLink style={{ width: "40%", margin: "3% auto 0" }} />
     </div>
 
       <Grid className="linksContainer" container spacing={3} style={{maxWidth: "35%", margin:"0 auto", paddingTop:"2%", paddingBottom:"5%"}}>

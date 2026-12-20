@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { KEYCHAIN_URL } from "./KeychainLink";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 // Tone.js (~300 KB) loads on the first tap or key press, not with the page.
 let Tone = null;
@@ -1736,9 +1735,6 @@ export default function Studio3D() {
 
       {ready && (
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 24, display: "flex", flexDirection: "column", alignItems: "center", gap: 10, pointerEvents: "none", fontFamily: "'Courier New', monospace" }}>
-          <a href={KEYCHAIN_URL} target="_blank" rel="noopener noreferrer" style={{ pointerEvents: "auto", color: "#00000d", background: "#73ecff", fontWeight: 700, fontSize: 14, padding: "8px 18px", borderRadius: 999, textDecoration: "none" }}>
-            Get your gen.wav keychain
-          </a>
           {/* Always one line: the font shrinks on narrow screens so the whole
               hint fits (Courier is ~0.6em per character), never above 13 px. */}
           {(() => {
