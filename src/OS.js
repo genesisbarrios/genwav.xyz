@@ -262,14 +262,14 @@ const GenWavOS = (props) => {
                  <iframe src="https://influanto.com/embed/newsletter/gen.wav" width="100%" height="440" style={{border:"none", maxWidth:"100%"}} title="Newsletter signup"></iframe>
               </div>
 
-              <KeychainLink header="Merch" style={{width:'90%', marginBottom:"5%"}} />
-
               <Card className="card" style={{width:'90%', minHeight: '200px'}}>
               <div className="cardHeader"><MusoLogo style={{color: 'white'}} size={20}></MusoLogo> Credits</div>
                   <CardContent>
                     <MusoCredits />
                   </CardContent>
               </Card>
+
+              <KeychainLink header="Merch" style={{width:'90%', marginTop:"5%"}} />
 
               
           </Grid>
