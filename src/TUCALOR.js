@@ -5,6 +5,7 @@ import MetaTags from 'react-meta-tags';
 import { trackReleasePageView } from "./MetaPixel";
 import { AppleLogo, DiscordLogo, InstagramLogo, SoundcloudLogo, SpotifyLogo, TiktokLogo, TwitterLogo, YoutubeLogo } from "@phosphor-icons/react";
 import MusoLogo from "./MusoLogo";
+import KeychainLink from "./KeychainLink";
 
 const TUCALOR = () => {
 
@@ -80,6 +81,7 @@ const TUCALOR = () => {
             <iframe src="https://influanto.com/embed/newsletter/gen.wav" width="100%" style={{border:"none", maxWidth:"100%"}} title="Pre-save Tu Calor"></iframe>
           </div>
         </div>
+        <KeychainLink style={{ margin: "12px auto 0" }} />
       </div>
     </div>
 

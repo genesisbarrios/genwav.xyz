@@ -6,6 +6,7 @@ import { trackReleasePageView } from "./MetaPixel";
 import { InstagramLogo, TwitterLogo, TiktokLogo, SoundcloudLogo, DiscordLogo, SpotifyLogo, AppleLogo, YoutubeLogo, TidalLogo, AmazonLogo } from "@phosphor-icons/react";
 
 import MusoLogo from "./MusoLogo";
+import KeychainLink from "./KeychainLink";
 // Release page for Pensé: cover, streaming links and newsletter sign-up.
 
 // Streaming links, filled in once Pensé is out. Hidden until LINKS_LIVE is true.
@@ -122,6 +123,7 @@ const PENSE = () => {
           <iframe src="https://influanto.com/embed/newsletter/gen.wav" width="100%" height="440" style={{border:"none", maxWidth:"100%"}} title="gen.wav newsletter"></iframe>
         </div>
       </div>
+      <KeychainLink />
     </div>
 
       <Grid className="linksContainer" container spacing={3} style={{maxWidth: "35%", margin:"0 auto", paddingTop:"2%", paddingBottom:"5%"}}>
