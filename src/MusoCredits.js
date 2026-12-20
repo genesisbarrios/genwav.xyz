@@ -127,18 +127,10 @@ export default function MusoCredits() {
 
   return (
     <div className="gw-muso">
-      {STREAM_TOTALS.length > 0 && (
-        <div className="gw-muso-streams" aria-label="Total streams">
-          {STREAM_TOTALS.map((s) => (
-            <div key={s.label}>
-              <span className="gw-muso-streams-num">{s.value}</span>
-              <span className="gw-muso-label">{s.label} streams</span>
-            </div>
-          ))}
-        </div>
-      )}
-
       <div className="gw-muso-stats">
+        {STREAM_TOTALS.map((s) => (
+          <div key={s.label}><span className="gw-muso-num">{s.value}</span><span className="gw-muso-label">{s.label} streams</span></div>
+        ))}
         <div><span className="gw-muso-num">{profile?.creditCount ?? credits?.length ?? "—"}</span><span className="gw-muso-label">Verified credits</span></div>
         <div><span className="gw-muso-num">{profile?.collaboratorsCount ?? "—"}</span><span className="gw-muso-label">Collaborators</span></div>
         <div><span className="gw-muso-num">{credits ? counts.producer : "—"}</span><span className="gw-muso-label">Productions</span></div>
