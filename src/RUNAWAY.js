@@ -187,6 +187,7 @@ const RUNAWAY = () => {
         </div>
       </div>
 
+      <div className="nl-kc-row">
       <div
         className="card"
         style={{
@@ -209,6 +210,7 @@ const RUNAWAY = () => {
         </div>
       </div>
       <KeychainLink style={{ width: "40%", margin: "3% auto 0" }} />
+      </div>
     </div>
 
       <Grid className="linksContainer" container spacing={3} style={{maxWidth: "35%", margin:"0 auto", paddingTop:"2%", paddingBottom:"5%"}}>

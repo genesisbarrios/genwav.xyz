@@ -526,7 +526,7 @@ button.legend{
   .release-hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "cover links" "video links";
+    grid-template-areas: "cover links" "video .";
     column-gap: 4vw;
     row-gap: 24px;
     align-items: center;
@@ -578,7 +578,7 @@ button.legend{
   }
   .release-hero .release-hero__links {
     grid-area: links;
-    align-self: start; /* top lines up with the top of the album art */
+    align-self: center; /* vertically centered on the album art */
     width: 100% !important;
     max-width: 520px !important;
     margin: 0 auto !important;
@@ -630,4 +630,23 @@ button.legend{
   width: 100%;
   max-width: 100%;
   height: auto;
+}
+
+/* Release pages: newsletter on the left, keychain card on the right (desktop) */
+@media (min-width: 969px) {
+  .nl-kc-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4vw;
+    width: 90%;
+    max-width: 1200px;
+    margin: 5% auto 0;
+  }
+  .nl-kc-row > div.card {
+    flex: 1 1 0;
+    width: auto !important;
+    max-width: 520px;
+    margin: 0 !important;
+  }
 }

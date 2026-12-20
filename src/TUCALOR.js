@@ -57,6 +57,8 @@ const TUCALOR = () => {
         .tc-card { width: 100% !important; margin: 0 auto; box-sizing: border-box; }
         .tc-card iframe { display: block; height: 400px; }
         .tc-socials { padding-top: 1vh !important; padding-bottom: 2vh !important; }
+        /* Keychain: centered under everything on desktop, under the form on mobile */
+        .tc-kc-side { display: none; }
         /* Mobile: same sizing as before, stacked */
         @media (max-width: 768px) {
           .tc-main { flex-direction: column; gap: 0; padding: 0; min-height: 0; }
@@ -65,6 +67,8 @@ const TUCALOR = () => {
           .tc-title { margin: 0 0 2%; font-size: 1em; }
           .tc-card iframe { height: 440px; }
           .tc-socials { padding-top: 2% !important; padding-bottom: 5% !important; }
+          .tc-kc-side { display: block; }
+          .tc-kc-below { display: none; }
         }
       `}
     </style>
@@ -81,9 +85,11 @@ const TUCALOR = () => {
             <iframe src="https://influanto.com/embed/newsletter/gen.wav" width="100%" style={{border:"none", maxWidth:"100%"}} title="Pre-save Tu Calor"></iframe>
           </div>
         </div>
-        <KeychainLink style={{ width: "100%", margin: "16px auto 0" }} />
+        <KeychainLink className="tc-kc-side" style={{ width: "100%", margin: "16px auto 0" }} />
       </div>
     </div>
+
+      <KeychainLink className="tc-kc-below" style={{ width: "min(420px, 40vw)", margin: "0 auto" }} />
 
       <Grid className="linksContainer tc-socials" container spacing={3} style={{maxWidth: "35%", margin:"0 auto"}}>
         <Grid item xs={12} sm={12}>
