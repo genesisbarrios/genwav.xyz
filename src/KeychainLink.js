@@ -6,12 +6,11 @@ import { Carousel } from "react-responsive-carousel";
 export const KEYCHAIN_URL = "https://checkout.square.site/merchant/ML264P1ZJXQQ4/checkout/E24YXZFLAVGF2VXWQYLLOFFK";
 
 // Add more photos here (files in public/) and they show up in the carousel.
-const KEYCHAIN_IMAGES = ["/genwav-keychain.jpg"];
+const KEYCHAIN_IMAGES = [1, 2, 3, 4, 5, 6].map((n) => `/keychain/${n}.jpg`);
 
 const imgStyle = { display: "block", width: "100%", aspectRatio: "4 / 5", objectFit: "cover", borderRadius: 10 };
 
 const KeychainLink = ({ header, className = "", style }) => {
-  const many = KEYCHAIN_IMAGES.length > 1;
   return (
     <div className={`card ${className}`} style={{ textAlign: "center", boxSizing: "border-box", ...style }}>
       {header && <div className="cardHeader" style={{ textAlign: "left" }}>{header}</div>}
@@ -20,11 +19,11 @@ const KeychainLink = ({ header, className = "", style }) => {
           <Carousel
             showThumbs={false}
             showStatus={false}
-            showArrows={many}
-            showIndicators={many}
-            infiniteLoop={many}
-            swipeable={many}
-            emulateTouch={many}
+            showArrows
+            showIndicators
+            infiniteLoop
+            swipeable
+            emulateTouch
           >
             {KEYCHAIN_IMAGES.map((src, i) => (
               <div key={i}>

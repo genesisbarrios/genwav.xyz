@@ -271,7 +271,28 @@ const GenWavOS = (props) => {
                   </CardContent>
               </Card>
 
-              <Card className="card" style={{width:'90%', minHeight: '200px', marginTop:"5%"}}>
+              
+          </Grid>
+
+          <Grid item sm={12} md={4} order={{ xs: 2, md: 3 }} style={{marginTop:"6%"}}>
+              <Card className="card" style={{width:'90%', minHeight: '200px', marginBottom:"20px"}}>
+              <div className="cardHeader"><img src="https://raw.githubusercontent.com/React95/React95/40e774b5e208822d206d9f6bc202ec1d7c3b0680/packages/icons/src/icons/mmsys_116.ico" width="20" height="20" className="inage"/> Stream My Music</div>
+                <CardContent>
+                {/* <iframe width="100%" height="166" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https://soundcloud.com/genesisbarrios/sets/my-music?si=62d1c9cdb8d54729a394f3c43d5d8d1b"></iframe>
+                */}
+                  <iframe src="https://open.spotify.com/embed/artist/3YihJDU9YETUNDWO6pDuQG?utm_source=generator" width="100%" height="180" frameBorder="0" style={{border:"none", borderRadius:"12px"}} allow="clipboard-write; encrypted-media; picture-in-picture" loading="lazy"></iframe>
+                  <iframe width="100%" height="315" style={{borderRadius:"12px"}} src="https://www.youtube.com/embed/fIFhfJdBlVU?si=76-Pg8JtPEVqBpdL" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
+                  <iframe 
+                    title="SoundCloud Player"
+                    width="100%"
+                    height="300"
+                    allow="autoplay"
+                    style={{marginTop:"5%", borderRadius:"10px"}}
+                    src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/1657973560&color=%235ab7ce&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"
+                  ></iframe>
+                </CardContent>
+              </Card>
+              <Card className="card" style={{width:'90%', minHeight: '200px', marginBottom:"20px"}}>
               <div className="cardHeader"><img src="https://raw.githubusercontent.com/React95/React95/40e774b5e208822d206d9f6bc202ec1d7c3b0680/packages/icons/src/icons/wangimg_130.ico" width="20px"></img> Gallery</div>
                     <Carousel centerMode={true} dynamicHeight={false} centerSlidePercentage={100} infiniteLoop showThumbs={false} className="custom-carousel gallery-carousel">
                      
@@ -372,27 +393,6 @@ const GenWavOS = (props) => {
                           <button className="legend"><a href="https://instagram.com/p/Cz4CNH3teEa/?img_index=1" target="_blank" style={{textDecoration:"none", cursor:"pointer"}}><InstagramLogo width={25} className="igLogo"></InstagramLogo></a></button>
                       </div>
                   </Carousel>
-              </Card>
-              
-          </Grid>
-
-          <Grid item sm={12} md={4} order={{ xs: 2, md: 3 }} style={{marginTop:"6%"}}>
-              <Card className="card" style={{width:'90%', minHeight: '200px', marginBottom:"20px"}}>
-              <div className="cardHeader"><img src="https://raw.githubusercontent.com/React95/React95/40e774b5e208822d206d9f6bc202ec1d7c3b0680/packages/icons/src/icons/mmsys_116.ico" width="20" height="20" className="inage"/> Stream My Music</div>
-                <CardContent>
-                {/* <iframe width="100%" height="166" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https://soundcloud.com/genesisbarrios/sets/my-music?si=62d1c9cdb8d54729a394f3c43d5d8d1b"></iframe>
-                */}
-                  <iframe src="https://open.spotify.com/embed/artist/3YihJDU9YETUNDWO6pDuQG?utm_source=generator" width="100%" height="180" frameBorder="0" style={{border:"none", borderRadius:"12px"}} allow="clipboard-write; encrypted-media; picture-in-picture" loading="lazy"></iframe>
-                  <iframe width="100%" height="315" style={{borderRadius:"12px"}} src="https://www.youtube.com/embed/fIFhfJdBlVU?si=76-Pg8JtPEVqBpdL" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
-                  <iframe 
-                    title="SoundCloud Player"
-                    width="100%"
-                    height="300"
-                    allow="autoplay"
-                    style={{marginTop:"5%", borderRadius:"10px"}}
-                    src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/1657973560&color=%235ab7ce&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"
-                  ></iframe>
-                </CardContent>
               </Card>
             <Card className="card" style={{width:'90%', minHeight: '500px'}}>
             <div className="cardHeader"><img src="https://raw.githubusercontent.com/React95/React95/40e774b5e208822d206d9f6bc202ec1d7c3b0680/packages/icons/src/icons/cd_music.ico" width="25" height="25" className="inage" /> Influanto - Music Marketing Tools</div>
