@@ -35,6 +35,7 @@ import { GlobeSimple, InstagramLogo, TwitterLogo, TiktokLogo, SoundcloudLogo, Di
 import axios from "axios"; 
 
 import MusoLogo from "./MusoLogo";
+import MusoCredits from "./MusoCredits";
 const LIVE_PERFORMANCES = [
   { name: "Dolphin Mall", city: "Miami, FL", year: "2026" },
   { name: "The Sound Library", city: "Miami, FL", year: "2026" },
@@ -128,6 +129,16 @@ const EPK = (props) => {
   // at the bottom (after Press / Live Performances, before the photos) on mobile
   const signupAndLinks = (
     <>
+            <div
+              className="card epk-newsletter"
+              style={{ boxSizing: "border-box", minHeight: "200px", margin: "5% auto 0" }}
+            >
+              <div className="cardHeader"><MusoLogo style={{color: 'white'}} size={20}></MusoLogo> Credits</div>
+              <div style={{ padding: "16px" }}>
+                <MusoCredits />
+              </div>
+            </div>
+
             <div
               className="card epk-newsletter"
               style={{ boxSizing: "border-box", minHeight: "200px", margin: "5% auto 0" }}
@@ -349,8 +360,8 @@ const EPK = (props) => {
             <img  src="https://dl.dropboxusercontent.com/s/wa45u8lpg3m46qb5vpb3/MOSSY.JPG?rlkey=oyo1p028d2nez5foooyxrw7cq&st=rw0kpoz1&dl=0" style={{width:"80%", height:"auto"}} />
             <img src="https://dl.dropboxusercontent.com/s/c41ne5b0btlx1kc9urmvh/lapeli3.png?rlkey=9ni7eowvcfj9zwhjw8kxtm9d0&st=4c4y2el8&dl=0" style={{width:"80%", height:"auto"}}></img>
             <img src="https://dl.dropboxusercontent.com/s/u2v0qvsuf2vpk7bn4b8rt/textinmelookup.JPG?rlkey=flyizkpk64y7wo72iudm1mzbm&st=y62c4vqe&dl=0"style={{width:"80%", height:"auto"}}></img>
-            <img src="https://dl.dropboxusercontent.com/s/s7uw298wmbe9jfqsk6vdt/problemas-GROUP.JPG?rlkey=jipihcwm657c1igo3etxsa5dq&st=z523127u&dl=0" style={{width:"80%", height:"auto"}}></img>
-            <img src="https://dl.dropboxusercontent.com/s/pcx5fqb915v3xy2t8ic9o/marsdalemami.JPG?rlkey=cogo5smiwq9be5l1ww0qdi06m&st=s3xkjzfg&dl=0" style={{width:"80%", height:"auto"}}></img>
+            <img src="/RUNAWAY/DSC09101-web.jpg" alt="gen.wav playing the MPC" style={{width:"80%", height:"auto"}}></img>
+            <img src="/RUNAWAY/DSC09535-web.jpg" alt="gen.wav with guitar" style={{width:"80%", height:"auto"}}></img>
           
           </div>
           </div>
