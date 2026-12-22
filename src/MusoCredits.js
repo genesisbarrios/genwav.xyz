@@ -23,7 +23,7 @@ const STREAM_TOTALS = [
   { value: "308M+", label: "Total" },
 ];
 
-// Placements that aren't on Muso yet, pinned to the top of the list. Each one
+// Placements that aren't on Muso yet, sorted in by release date. Each one
 // drops out by itself once Muso lists a credit with the same title.
 // pending: true shows a "Pending" tag until Muso verifies it.
 const yt = (id) => ({ link: `https://www.youtube.com/watch?v=${id}`, art: `https://i.ytimg.com/vi/${id}/mqdefault.jpg` });
@@ -110,7 +110,11 @@ export default function MusoCredits() {
         if (cancelled) return;
         items.sort((a, b) => (b.releaseDate || "").localeCompare(a.releaseDate || ""));
         const onMuso = new Set(items.map((c) => titleKey(c.track.title)));
-        setCredits([...EXTRA_CREDITS.filter((c) => !onMuso.has(titleKey(c.track.title))), ...items]);
+        setCredits(
+          [...EXTRA_CREDITS.filter((c) => !onMuso.has(titleKey(c.track.title))), ...items].sort((a, b) =>
+            (b.releaseDate || "").localeCompare(a.releaseDate || "")
+          )
+        );
         setProfile(prof);
         setCharts((ch || []).filter((c) => c.percentage).sort((a, b) => a.percentage - b.percentage));
       })
