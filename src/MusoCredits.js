@@ -25,7 +25,7 @@ const STREAM_TOTALS = [
 
 // Placements that aren't on Muso yet, sorted in by release date. Each one
 // drops out by itself once Muso lists a credit with the same title.
-// pending: true shows a "Pending" tag until Muso verifies it.
+// pending: true marks ones still waiting on Muso verification (not shown on the site).
 const yt = (id) => ({ link: `https://www.youtube.com/watch?v=${id}`, art: `https://i.ytimg.com/vi/${id}/mqdefault.jpg` });
 const EXTRA_CREDITS = [
   { title: "Cascanueces", artists: ["Black Imperator", "Maffio"], roles: ["Engineer"], releaseDate: "2026-12-18", ...yt("Y80ED5rulDg") },
@@ -206,7 +206,6 @@ export default function MusoCredits() {
                     <span className="gw-muso-artists">{artists}</span>
                     <span className="gw-muso-roles">
                       {roles.map((r) => <span key={r} className="gw-muso-role">{r}</span>)}
-                      {c.pending && <span className="gw-muso-role gw-muso-role--pending" title="Muso.AI verification pending">Pending</span>}
                     </span>
                     {c.releaseDate && <span className="gw-muso-year">{c.releaseDate.slice(0, 4)}</span>}
                   </div>
