@@ -42,6 +42,20 @@ const EXTRA_CREDITS = [
 }));
 const titleKey = (t) => t.toLowerCase().replace(/[^a-z0-9]/g, "");
 
+// Corrected roles where Muso's listing is wrong, matched by the start of the
+// title (so remixes / versions are covered). Engineer = Recording.
+const ROLE_OVERRIDES = [
+  ["rompediscoteka", ["Engineer", "Mixing"]],
+  ["yasuriyamilet", ["Engineer", "Mixing", "Mastering", "Producer"]],
+  ["techyasuri", ["Engineer"]],
+  ["palclub", ["Engineer"]]
+];
+const withRoleOverrides = (c) => {
+  const key = titleKey(c.track.title);
+  const hit = ROLE_OVERRIDES.find(([prefix]) => key.startsWith(prefix));
+  return hit ? { ...c, credits: hit[1].map((child) => ({ parent: "", child })) } : c;
+};
+
 const ROLE_LABELS = {
   Producer: "Producer",
   Mixing: "Mixing",
@@ -111,7 +125,7 @@ export default function MusoCredits() {
         items.sort((a, b) => (b.releaseDate || "").localeCompare(a.releaseDate || ""));
         const onMuso = new Set(items.map((c) => titleKey(c.track.title)));
         setCredits(
-          [...EXTRA_CREDITS.filter((c) => !onMuso.has(titleKey(c.track.title))), ...items].sort((a, b) =>
+          [...EXTRA_CREDITS.filter((c) => !onMuso.has(titleKey(c.track.title))), ...items.map(withRoleOverrides)].sort((a, b) =>
             (b.releaseDate || "").localeCompare(a.releaseDate || "")
           )
         );
