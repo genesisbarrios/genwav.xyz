@@ -26,6 +26,7 @@
 .gw-muso-artists { font-size: 0.7rem; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gw-muso-roles { display: flex; gap: 0.25rem; overflow: hidden; margin-top: 0.1rem; }
 .gw-muso-role { font-size: 0.6rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 0 0.4rem; border-radius: 999px; border: 1px solid rgba(115, 236, 255, 0.6); color: #73ecff; white-space: nowrap; }
+.gw-muso-role--pending { border-color: #777; color: #aaa; border-style: dashed; }
 .gw-muso-year { position: absolute; top: 0.35rem; right: 0.55rem; font-size: 0.7rem; color: #777; }
 .gw-muso-actions { display: flex; justify-content: center; margin-top: 0.9rem; }
 .gw-muso-cta { display: inline-block; padding: 0.6rem 1.5rem; border-radius: 999px; background: #73ecff; color: #060606; font-weight: 700; font-size: 0.85rem; text-decoration: none; box-shadow: 0 0 14px rgba(115, 236, 255, 0.5); }

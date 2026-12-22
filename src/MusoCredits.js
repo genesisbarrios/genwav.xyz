@@ -23,6 +23,25 @@ const STREAM_TOTALS = [
   { value: "308M+", label: "Total" },
 ];
 
+// Placements that aren't on Muso yet, pinned to the top of the list. Each one
+// drops out by itself once Muso lists a credit with the same title.
+// pending: true shows a "Pending" tag until Muso verifies it.
+const yt = (id) => ({ link: `https://www.youtube.com/watch?v=${id}`, art: `https://i.ytimg.com/vi/${id}/mqdefault.jpg` });
+const EXTRA_CREDITS = [
+  { title: "Cascanueces", artists: ["Black Imperator", "Maffio"], roles: ["Engineer"], releaseDate: "2026-12-18", ...yt("Y80ED5rulDg") },
+  { title: "Alibi", artists: ["Sevdaliza", "Pabllo Vittar", "Yseult"], roles: ["Background Vocals"], releaseDate: "2024-06-28", pending: true, ...yt("qVqFuokjRMc") },
+  { title: "Mi Amiga Es Una P", artists: ["FARIANA"], roles: ["Engineer"], releaseDate: "2024-09-20", pending: true, ...yt("KUno0iPPBDY") },
+].map((x) => ({
+  track: { id: `extra-${x.title}`, title: x.title },
+  album: { albumArt: x.art, title: x.title },
+  artists: x.artists.map((name) => ({ name })),
+  credits: x.roles.map((child) => ({ child })),
+  releaseDate: x.releaseDate,
+  link: x.link,
+  pending: x.pending,
+}));
+const titleKey = (t) => t.toLowerCase().replace(/[^a-z0-9]/g, "");
+
 const ROLE_LABELS = {
   Producer: "Producer",
   Mixing: "Mixing",
@@ -32,6 +51,7 @@ const ROLE_LABELS = {
   Lyricist: "Lyricist",
   "Primary Artist": "Artist",
   "Featured Artist": "Featured",
+  "Background Vocals": "Vocals",
 };
 
 const FILTERS = [
@@ -41,6 +61,7 @@ const FILTERS = [
   { key: "engineer", label: "Recording", match: (r) => r.includes("Engineer") },
   { key: "songwriter", label: "Songwriter", match: (r) => r.includes("Composer") || r.includes("Lyricist") },
   { key: "artist", label: "Artist", match: (r) => r.includes("Primary Artist") || r.includes("Featured Artist") },
+  { key: "vocals", label: "Vocals", match: (r) => r.includes("Background Vocals") },
 ];
 
 async function musoGet(path) {
@@ -61,7 +82,8 @@ async function loadAllCredits() {
 
 const rolesOf = (c) => c.credits.map((r) => r.child);
 const linkFor = (c) =>
-  c.track.spotifyId ? `https://open.spotify.com/track/${c.track.spotifyId}` : `https://muso.ai/track/${c.track.id}`;
+  c.link ||
+  (c.track.spotifyId ? `https://open.spotify.com/track/${c.track.spotifyId}` : `https://muso.ai/track/${c.track.id}`);
 
 // Muso chart rankings, best (smallest "top %") first.
 // Short names so the tags fit on two rows: "Mastering Engineers" -> "Mastering", "Producers" -> "Producer"
@@ -87,7 +109,8 @@ export default function MusoCredits() {
       .then(([items, prof, ch]) => {
         if (cancelled) return;
         items.sort((a, b) => (b.releaseDate || "").localeCompare(a.releaseDate || ""));
-        setCredits(items);
+        const onMuso = new Set(items.map((c) => titleKey(c.track.title)));
+        setCredits([...EXTRA_CREDITS.filter((c) => !onMuso.has(titleKey(c.track.title))), ...items]);
         setProfile(prof);
         setCharts((ch || []).filter((c) => c.percentage).sort((a, b) => a.percentage - b.percentage));
       })
@@ -179,6 +202,7 @@ export default function MusoCredits() {
                     <span className="gw-muso-artists">{artists}</span>
                     <span className="gw-muso-roles">
                       {roles.map((r) => <span key={r} className="gw-muso-role">{r}</span>)}
+                      {c.pending && <span className="gw-muso-role gw-muso-role--pending" title="Muso.AI verification pending">Pending</span>}
                     </span>
                     {c.releaseDate && <span className="gw-muso-year">{c.releaseDate.slice(0, 4)}</span>}
                   </div>
