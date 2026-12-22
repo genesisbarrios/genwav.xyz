@@ -57,7 +57,7 @@ const ROLE_LABELS = {
 const FILTERS = [
   { key: "all", label: "All", match: () => true },
   { key: "producer", label: "Producer", match: (r) => r.includes("Producer") },
-  { key: "mixing", label: "Mix & Master", match: (r) => r.includes("Mixing") || r.includes("Mastering") },
+  { key: "mixing", label: "Mix & Master", short: "Mixing", match: (r) => r.includes("Mixing") || r.includes("Mastering") },
   { key: "engineer", label: "Recording", match: (r) => r.includes("Engineer") },
   { key: "songwriter", label: "Songwriter", match: (r) => r.includes("Composer") || r.includes("Lyricist") },
   { key: "artist", label: "Artist", match: (r) => r.includes("Primary Artist") || r.includes("Featured Artist") },
@@ -184,7 +184,7 @@ export default function MusoCredits() {
             className={`gw-muso-chip${filter === f.key ? " is-active" : ""}`}
             onClick={() => setFilter(f.key)}
           >
-            {f.label}
+            {f.short ? <><span className="gw-muso-label-full">{f.label}</span><span className="gw-muso-label-short">{f.short}</span></> : f.label}
             {credits && <span className="gw-muso-chip-count">{counts[f.key]}</span>}
           </button>
         ))}

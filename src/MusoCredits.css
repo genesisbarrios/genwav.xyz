@@ -42,3 +42,6 @@
   .gw-muso-rank { font-size: 0.52rem; letter-spacing: 0.02em; padding: 0.2rem 0.4rem; }
   .gw-muso-ranks, .gw-muso-filters { gap: 0.25rem; }
 }
+/* Shorter filter labels on phones ("Mix & Master" -> "Mixing"). */
+.gw-muso-label-short { display: none; }
+@media (max-width: 640px) { .gw-muso-label-full { display: none; } .gw-muso-label-short { display: inline; } }
