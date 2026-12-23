@@ -362,6 +362,8 @@ const EPK = (props) => {
             <img src="https://dl.dropboxusercontent.com/s/u2v0qvsuf2vpk7bn4b8rt/textinmelookup.JPG?rlkey=flyizkpk64y7wo72iudm1mzbm&st=y62c4vqe&dl=0"style={{width:"80%", height:"auto"}}></img>
             <img src="/RUNAWAY/DSC09101-web.jpg" alt="gen.wav playing the MPC" style={{width:"80%", height:"auto"}}></img>
             <img src="/RUNAWAY/DSC09535-web.jpg" alt="gen.wav with guitar" style={{width:"80%", height:"auto"}}></img>
+            <img src="/RUNAWAY/DSC09587-web.jpg" alt="gen.wav with guitar in the trees" style={{width:"80%", height:"auto"}}></img>
+            <img src="/RUNAWAY/DSC09717-web.jpg" alt="gen.wav under the branches" style={{width:"80%", height:"auto"}}></img>
           
           </div>
           </div>
