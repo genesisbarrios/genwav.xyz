@@ -4,8 +4,9 @@
 .gw-muso-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem 0.5rem; text-align: center; margin: 0.5rem 0 0.75rem; }
 .gw-muso-num { display: block; color: #73ecff; font-size: 1.8rem; font-weight: 700; line-height: 1; text-shadow: 0 0 10px rgba(115, 236, 255, 0.6); }
 .gw-muso-label { display: block; color: #aaa; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.3rem; }
-.gw-muso-ranks { display: grid; gap: 0.3rem; margin-bottom: 0.6rem; }
-.gw-muso-rank { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; text-align: center; line-height: 1.25; display: flex; align-items: center; justify-content: center; padding: 0.25rem 0.45rem; border-radius: 10px; color: #060606; background: #73ecff; box-shadow: 0 0 10px rgba(115, 236, 255, 0.55); }
+/* Rank pills: two rows, each label on one line. The text scales with the card's width so the longest row always fits. */
+.gw-muso-ranks { display: grid; gap: 0.25rem; margin-bottom: 0.6rem; }
+.gw-muso-rank { font-size: min(0.72rem, calc((100cqi - 10px) / 38.5)); font-weight: 700; letter-spacing: 0.01em; text-transform: uppercase; text-align: center; line-height: 1.25; white-space: nowrap; display: flex; align-items: center; justify-content: center; padding: 0.4em 0.5em; border-radius: 999px; color: #060606; background: #73ecff; box-shadow: 0 0 10px rgba(115, 236, 255, 0.55); }
 .gw-muso-filters { display: grid; gap: 0.3rem; margin-bottom: 0.6rem; }
 .gw-muso-chip { display: flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.6rem; border-radius: 999px; border: 1px solid #73ecff; background: transparent; color: #73ecff; font-family: inherit; font-size: 0.75rem; justify-content: center; white-space: nowrap; min-width: 0; overflow: hidden; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
 .gw-muso-chip:hover { background: rgba(115, 236, 255, 0.12); }
@@ -39,8 +40,7 @@
   .gw-muso-grid { grid-template-columns: 1fr; max-height: 228px; }
   .gw-muso-chip { font-size: 0.6rem; padding: 0.18rem 0.3rem; gap: 0.15rem; }
   .gw-muso-chip-count { font-size: 0.54rem; }
-  .gw-muso-rank { font-size: 0.52rem; letter-spacing: 0.02em; padding: 0.2rem 0.4rem; }
-  .gw-muso-ranks, .gw-muso-filters { gap: 0.25rem; }
+  .gw-muso-filters { gap: 0.25rem; }
 }
 /* Shorter filter labels on phones ("Mix & Master" -> "Mixing"). */
 .gw-muso-label-short { display: none; }

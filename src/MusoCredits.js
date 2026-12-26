@@ -111,7 +111,7 @@ const linkFor = (c) =>
 // Short names so the tags fit on two rows: "Mastering Engineers" -> "Mastering", "Producers" -> "Producer"
 const shortChart = (name) => name.replace(/^(Mixing|Mastering) Engineers?$/i, "$1").replace(/s$/i, "");
 // Lay tags out in exactly two rows
-const twoRows = (n) => ({ gridTemplateColumns: `repeat(${Math.max(1, Math.ceil(n / 2))}, minmax(0, 1fr))` });
+const twoRows = (n) => ({ gridTemplateColumns: `repeat(${Math.max(1, Math.ceil(n / 2))}, auto)`, justifyContent: "center" });
 const rankLabel = (c) => `Top ${c.percentage}% ${shortChart(c.chartName)}`;
 
 export default function MusoCredits() {
