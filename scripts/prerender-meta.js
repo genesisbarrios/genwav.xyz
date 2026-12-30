@@ -48,7 +48,15 @@ const ROUTES = {
     imageSize: [1200, 630],
     type: "website",
   },
-  "/OS": { alias: "/" },
+  // /OS (and /OS#credits) previews with a screenshot of its Credits card.
+  "/OS": {
+    title: "gen.wav — Trans Latino R&B Artist & Producer from Miami",
+    description: `${ARTIST_BIO} Stream new music, watch videos, and shop merch.`,
+    image: "/og/credits.jpg",
+    imageSize: [1200, 630],
+    imageAlt: "gen.wav credits: 308M+ total streams, 84 verified credits on Muso.AI",
+    type: "website",
+  },
   "/RELEASES": {
     title: "Music by gen.wav — All Releases",
     description: "Every single, EP, and album by gen.wav, a trans Cuban-Nicaraguan-American LGBTQ+ artist from Miami — stream Latin R&B, hip-hop, and more on your favorite platform.",
@@ -171,7 +179,7 @@ function headTags(route, m) {
     `<meta property="og:image:type" content="image/jpeg">`,
     `<meta property="og:image:width" content="${w}">`,
     `<meta property="og:image:height" content="${h}">`,
-    `<meta property="og:image:alt" content="${esc(m.title)}">`,
+    `<meta property="og:image:alt" content="${esc(m.imageAlt || m.title)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${esc(m.title)}">`,
     `<meta name="twitter:description" content="${esc(m.description)}">`,

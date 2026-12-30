@@ -44,8 +44,13 @@ const GenWavOS = (props) => {
 
   }, []);
 
+  // genwav.xyz/OS#credits: the card renders after load, so the browser's own
+  // jump-to-anchor misses it. Scroll there once the page has laid out.
   useEffect(() => {
-   
+    if (window.location.hash !== "#credits") return;
+    const go = () => document.getElementById("credits")?.scrollIntoView({ block: "start" });
+    const timers = [setTimeout(go, 300), setTimeout(go, 1200)];
+    return () => timers.forEach(clearTimeout);
   }, []);
 
   function handleOpenDialog(){
@@ -262,7 +267,7 @@ const GenWavOS = (props) => {
                  <iframe src="https://influanto.com/embed/newsletter/gen.wav" width="100%" height="440" style={{border:"none", maxWidth:"100%"}} title="Newsletter signup"></iframe>
               </div>
 
-              <Card className="card" style={{width:'90%', minHeight: '200px'}}>
+              <Card id="credits" className="card" style={{width:'90%', minHeight: '200px', scrollMarginTop: '80px'}}>
               <div className="cardHeader"><MusoLogo style={{color: 'white'}} size={20}></MusoLogo> Credits</div>
                   <CardContent>
                     <MusoCredits />
