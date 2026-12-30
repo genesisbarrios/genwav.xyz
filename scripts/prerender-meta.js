@@ -67,8 +67,10 @@ const ROUTES = {
   "/EPK": {
     title: "gen.wav — Electronic Press Kit (EPK)",
     description: `${ARTIST_BIO} Bio, accomplishments, live performances, music, press, and booking contact.`,
-    image: "/og/genwav.jpg",
+    // /EPK (and /EPK#credits) previews with the Credits card, like /OS.
+    image: "/og/credits.jpg",
     imageSize: [1200, 630],
+    imageAlt: "gen.wav credits: 308M+ total streams, 84 verified credits on Muso.AI",
     type: "profile",
   },
   "/newsletter": {

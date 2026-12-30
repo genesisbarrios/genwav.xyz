@@ -127,10 +127,22 @@ const EPK = (props) => {
   
   // Newsletter signup + social links: shown in the middle column on desktop, and
   // at the bottom (after Press / Live Performances, before the photos) on mobile
+  // genwav.xyz/EPK#credits: the Credits card renders twice (desktop column and
+  // mobile bottom, one hidden by CSS), so scroll to whichever one is showing.
+  useEffect(() => {
+    if (window.location.hash !== "#credits") return;
+    const go = () => {
+      const card = [...document.querySelectorAll(".epk-credits")].find((el) => el.offsetParent !== null);
+      card?.scrollIntoView({ block: "start" });
+    };
+    const timers = [setTimeout(go, 300), setTimeout(go, 1200)];
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
   const signupAndLinks = (
     <>
             <div
-              className="card epk-newsletter"
+              className="card epk-newsletter epk-credits"
               style={{ boxSizing: "border-box", minHeight: "200px", margin: "5% auto 0" }}
             >
               <div className="cardHeader"><MusoLogo style={{color: 'white'}} size={20}></MusoLogo> Credits</div>
