@@ -86,11 +86,13 @@ const TUCALOR = () => {
         .tc-kc { width: min(420px, 40vw); margin: 0 auto; }
         /* Mobile: same sizing as before, stacked */
         @media (max-width: 768px) {
-          .tc-main { flex-direction: column; gap: 0; padding: 0; min-height: 0; }
-          .tc-cover { width: 30%; max-width: 30%; margin: 2% 0; aspect-ratio: auto; }
-          .tc-side { width: 80%; }
-          .tc-title { margin: 0 0 2%; font-size: 1em; }
-          .tc-side { margin-bottom: 12px; }
+          /* cover, title and links fill one screen under the header */
+          .tc-main { flex-direction: column; justify-content: center; gap: 0; padding: 8px 0; min-height: calc(100svh - var(--tc-header, 64px)); }
+          .tc-cover { width: min(54vw, 34svh); max-width: none; margin: 0; aspect-ratio: 1 / 1; }
+          .tc-side { width: 84%; margin-bottom: 0; }
+          .tc-title { margin: 3svh 0; font-size: 1em; }
+          .tc-links { gap: 0; }
+          .tc-link { padding: 1px 4px; }
           .tc-socials { padding-top: 2% !important; padding-bottom: 5% !important; }
           .tc-shoot .embla__slide__img { height: 200px; }
           .tc-link .logoSize { width: 25px; height: 32px; }
