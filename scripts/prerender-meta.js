@@ -106,7 +106,7 @@ const ROUTES = {
   "/KEEPGRINDING": release("KEEP GRINDIN (SYRE)", "gen.wav", "KEEPGRINDING"),
   "/syre": { alias: "/KEEPGRINDING" },
   "/TUCALOR": release("Tu Calor", "gen.wav & Qil", "TUCALOR", {
-    description: "Pre-save Tu Calor, the new single by gen.wav and Qil. gen.wav is a trans Cuban-Nicaraguan-American singer, multi-instrumentalist, and producer from Miami.",
+    description: "Stream Tu Calor (Mi Salvación), the new single by gen.wav and Qil. gen.wav is a trans Cuban-Nicaraguan-American singer, multi-instrumentalist, and producer from Miami.",
   }),
   "/tucalor": { alias: "/TUCALOR" },
   "/RUNAWAY": release("Run Away", "gen.wav", "RUNAWAY", {

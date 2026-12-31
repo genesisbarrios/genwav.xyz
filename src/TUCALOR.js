@@ -2,10 +2,24 @@ import { useEffect } from "react";
 import './styles.css'
 import Grid from '@material-ui/core/Grid'
 import MetaTags from 'react-meta-tags';
-import { trackReleasePageView } from "./MetaPixel";
-import { AppleLogo, DiscordLogo, InstagramLogo, SoundcloudLogo, SpotifyLogo, TiktokLogo, TwitterLogo, YoutubeLogo } from "@phosphor-icons/react";
+import { trackReleasePageView, trackStreamingClick } from "./MetaPixel";
+import { AmazonLogo, AppleLogo, DiscordLogo, InstagramLogo, SoundcloudLogo, SpotifyLogo, TidalLogo, TiktokLogo, TwitterLogo, YoutubeLogo } from "@phosphor-icons/react";
 import MusoLogo from "./MusoLogo";
 import KeychainLink from "./KeychainLink";
+
+const imgLogo = (src) => () => <img className="logoSize" src={src} width={44} alt="" style={{ marginRight: "5px", display: "inline-block" }} />;
+
+// Tu Calor (Mi Salvación) on every platform it's out on
+const LINKS = [
+  { name: "Spotify", color: "#1DD15E", Icon: SpotifyLogo, href: "https://open.spotify.com/track/1wqrxupAJiss5IFloNqlzA" },
+  { name: "Apple", color: "#FA4C64", Icon: AppleLogo, href: "https://music.apple.com/us/album/tu-calor-mi-salvaci%C3%B3n/6849504982?i=6849504983" },
+  { name: "YouTube", color: "red", Icon: YoutubeLogo, href: "https://www.youtube.com/watch?v=XEmz1N_giY4" },
+  { name: "Tidal", color: "white", Icon: TidalLogo, href: "https://listen.tidal.com/track/589253616" },
+  { name: "SoundCloud", color: "orange", Icon: SoundcloudLogo, href: "https://soundcloud.com/genwav/tu-calor-mi-salvacion" },
+  { name: "Deezer", color: "#A238FF", Icon: imgLogo("/deezer.png"), href: "https://www.deezer.com/track/4489019972" },
+  { name: "Pandora", color: "#00A0EE", Icon: imgLogo("/pandora.png"), href: "https://www.pandora.com/TR:220480213" },
+  { name: "Amazon", color: "#FF7000", Icon: AmazonLogo, track: "Amazon Music", href: "https://music.amazon.com/albums/B0HWXR725H?trackAsin=B0HWXVF6K4" },
+];
 
 const TUCALOR = () => {
 
@@ -26,8 +40,8 @@ const TUCALOR = () => {
     <div id="NEW">
       <div class="wrapper">
           <MetaTags>
-            <title>Tu Calor | gen.wav</title>
-            <meta id="meta-description" name="description" content="Pre-save Tu Calor by gen.wav & Qil" />
+            <title>Tu Calor (Mi Salvación) | gen.wav</title>
+            <meta id="meta-description" name="description" content="Stream Tu Calor (Mi Salvación) by gen.wav & Qil" />
             <meta id="og-title" property="og:title" content="Tu Calor - gen.wav & Qil" />
             <meta id="og-image" property="og:image" content="https://genwav.xyz/og/TUCALOR.jpg" />
           </MetaTags>
@@ -54,8 +68,10 @@ const TUCALOR = () => {
         }
         .tc-side { width: min(420px, 40vw); text-align: center; }
         .tc-title { margin: 0 0 12px; font-weight: 600; }
-        .tc-card { width: 100% !important; margin: 0 auto; box-sizing: border-box; }
-        .tc-card iframe { display: block; height: 400px; }
+        .tc-links { display: flex; flex-direction: column; gap: 6px; }
+        .tc-link { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px; }
+        .tc-link__name { display: flex; align-items: center; font-weight: 600; }
+        .tc-link .logoSize { width: 44px; height: 44px; }
         .tc-socials { padding-top: 1vh !important; padding-bottom: 2vh !important; }
         /* Keychain: centered under everything on desktop, under the form on mobile */
         .tc-kc-side { display: none; }
@@ -65,7 +81,7 @@ const TUCALOR = () => {
           .tc-cover { width: 30%; max-width: 30%; margin: 2% 0; aspect-ratio: auto; }
           .tc-side { width: 80%; }
           .tc-title { margin: 0 0 2%; font-size: 1em; }
-          .tc-card iframe { height: 440px; }
+          .tc-side { margin-bottom: 12px; }
           .tc-socials { padding-top: 2% !important; padding-bottom: 5% !important; }
           .tc-kc-side { display: block; }
           .tc-kc-below { display: none; }
@@ -79,11 +95,19 @@ const TUCALOR = () => {
         alt="Tu Calor by gen.wav & Qil cover art"
       />
       <div className="tc-side">
-        <h3 className="tc-title">Tu Calor - <a href="https://www.instagram.com/gen.wav/" target="_blank" rel="noopener noreferrer" style={{color:"inherit"}}>gen.wav</a> & <a href="https://www.instagram.com/qillionaire_/" target="_blank" rel="noopener noreferrer" style={{color:"inherit"}}>Qil</a></h3>
-        <div className="card tc-card">
-          <div className="cardHeader">
-            <iframe src="https://influanto.com/embed/newsletter/gen.wav" width="100%" style={{border:"none", maxWidth:"100%"}} title="Pre-save Tu Calor"></iframe>
-          </div>
+        <h3 className="tc-title">Tu Calor (Mi Salvación) - <a href="https://www.instagram.com/gen.wav/" target="_blank" rel="noopener noreferrer" style={{color:"inherit"}}>gen.wav</a> & <a href="https://www.instagram.com/qillionaire_/" target="_blank" rel="noopener noreferrer" style={{color:"inherit"}}>Qil</a></h3>
+        <div className="tc-links">
+          {LINKS.map(({ name, color, Icon, href, track }) => (
+            <div key={name} className="tc-link">
+              <span className="tc-link__name" style={{ color }}>
+                <Icon className="logoSize" size={44} style={{ color, marginRight: "6px" }} />
+                {name}
+              </span>
+              <a target="_blank" rel="noopener noreferrer" href={href} onClick={() => trackStreamingClick('TU CALOR', track || name)}>
+                <button className="pre-save-button">Stream</button>
+              </a>
+            </div>
+          ))}
         </div>
         <KeychainLink className="tc-kc-side" style={{ width: "100%", margin: "16px auto 0" }} />
       </div>
