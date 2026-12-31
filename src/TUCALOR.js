@@ -8,7 +8,8 @@ import { AmazonLogo, AppleLogo, DiscordLogo, InstagramLogo, SoundcloudLogo, Spot
 import MusoLogo from "./MusoLogo";
 import KeychainLink from "./KeychainLink";
 
-const imgLogo = (src) => () => <img className="logoSize" src={src} width={44} alt="" style={{ marginRight: "5px", display: "inline-block" }} />;
+// same sizing as the other release pages (e.g. Pensé): 50px wide, never stretched
+const imgLogo = (src) => () => <img className="logoSize" src={src} width={50} alt="" style={{ marginRight: "5px", display: "inline-block" }} />;
 
 // Tu Calor (Mi Salvación) on every platform it's out on
 const LINKS = [
@@ -22,8 +23,8 @@ const LINKS = [
   { name: "Amazon", color: "#FF7000", Icon: AmazonLogo, track: "Amazon Music", href: "https://music.amazon.com/albums/B0HWXR725H?trackAsin=B0HWXVF6K4" },
 ];
 
-// Tu Calor shoot (photos: @imake305music)
-const SHOOT = Array.from({ length: 12 }, (_, i) => `/TUCALOR/shoot/tucalor${i + 1}.jpg`);
+// Tu Calor shoot (photos: @imake305music), in display order; 13 and 14 are Qil
+const SHOOT = [2, 14, 1, 13, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => `/TUCALOR/shoot/tucalor${n}.jpg`);
 
 const TUCALOR = () => {
   const [emblaRef] = useEmblaCarousel({ loop: true, align: "center", containScroll: "trimSnaps" });
@@ -76,10 +77,10 @@ const TUCALOR = () => {
         .tc-links { display: flex; flex-direction: column; gap: 6px; }
         .tc-link { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px; }
         .tc-link__name { display: flex; align-items: center; font-weight: 600; }
-        .tc-link .logoSize { width: 44px; height: 44px; }
+        .tc-link .logoSize { width: 50px; height: 50px; object-fit: contain; flex-shrink: 0; }
         .tc-socials { padding-top: 1vh !important; padding-bottom: 2vh !important; }
         .tc-shoot { margin: 32px auto 4px; }
-        .tc-shoot .embla__slide__img { height: 420px; aspect-ratio: 1080 / 607; }
+        .tc-shoot .embla__slide__img { height: 420px; }
         .tc-credit { text-align: center; font-size: 0.8em; opacity: 0.6; margin: 0 0 24px; }
         .tc-credit a { color: inherit; }
         .tc-kc { width: min(420px, 40vw); margin: 0 auto; }
@@ -92,6 +93,7 @@ const TUCALOR = () => {
           .tc-side { margin-bottom: 12px; }
           .tc-socials { padding-top: 2% !important; padding-bottom: 5% !important; }
           .tc-shoot .embla__slide__img { height: 200px; }
+          .tc-link .logoSize { width: 25px; height: 32px; }
           .tc-kc { width: 80%; }
         }
       `}
@@ -108,7 +110,7 @@ const TUCALOR = () => {
           {LINKS.map(({ name, color, Icon, href, track }) => (
             <div key={name} className="tc-link">
               <span className="tc-link__name" style={{ color }}>
-                <Icon className="logoSize" size={44} style={{ color, marginRight: "6px" }} />
+                <Icon className="logoSize" size={50} style={{ color, marginRight: "5px" }} />
                 {name}
               </span>
               <a target="_blank" rel="noopener noreferrer" href={href} onClick={() => trackStreamingClick('TU CALOR', track || name)}>
