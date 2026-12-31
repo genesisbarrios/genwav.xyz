@@ -115,14 +115,14 @@ const WORLD = (props) => {
             <title>The World is a Stage | gen.wav</title>
             <meta id="meta-description" name="description" content="The World is a Stage - gen.wav" />
             <meta id="og-title" property="og:title" content="The World is a Stage - gen.wav" />
-            <meta id="og-image" property="og:image" content="https://genwav.xyz/RENACI.png" />
+            <meta id="og-image" property="og:image" content="https://genwav.xyz/RENACI.jpg" />
           </MetaTags>
         </div>
     <div style={{ textAlign: "center" }}>
       <div className="release-hero">
       <div id="NEWImageDiv" className="release-hero__cover" style={{padding:"1% 0"}}>
         <img 
-          src="/RENACI.png"
+          src="/RENACI.jpg"
           alt="The World is a Stage" type="img"
           style={{ height: "auto", width: "auto", maxWidth: "15%", objectFit: "cover", margin: "2% 0", borderRadius:"15px"}}></img>
       </div>
@@ -225,19 +225,7 @@ const WORLD = (props) => {
               <img src="/WORLD/WORLD2.JPG" alt="WORLD 2" className="embla__slide__img" />
             </div>
             <div className="embla__slide">
-              <img src="/WORLD/WORLD3.JPG" alt="WORLD 3" className="embla__slide__img" />
-            </div>
-            <div className="embla__slide">
-              <img src="/WORLD/WORLD4.JPG" alt="WORLD 4" className="embla__slide__img" />
-            </div>
-            <div className="embla__slide">
-              <img src="/WORLD/WORLD5.JPG" alt="WORLD 5" className="embla__slide__img" />
-            </div>
-            <div className="embla__slide">
               <img src="/WORLD/WORLD6.JPG" alt="WORLD 6" className="embla__slide__img" />
-            </div>
-            <div className="embla__slide">
-              <img src="/WORLD/WORLD7.JPG" alt="WORLD 7" className="embla__slide__img" />
             </div>
             <div className="embla__slide">
               <img src="/WORLD/WORLD8.JPG" alt="WORLD 8" className="embla__slide__img" />

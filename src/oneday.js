@@ -111,14 +111,14 @@ const ONEDAY = (props) => {
             <title>Pay Off One Day | KHR!S Joao, gen.wav</title>
             <meta id="meta-description" name="description" content="Pay Off One Day - KHR!S Joao, gen.wav" />
             <meta id="og-title" property="og:title" content="Pay Off One Day - KHR!S Joao, gen.wav" />
-            <meta id="og-image" property="og:image" content="https://genwav.xyz/ONEDAY.png" />
+            <meta id="og-image" property="og:image" content="https://genwav.xyz/ONEDAY.jpg" />
           </MetaTags>
         </div>
     <div style={{ textAlign: "center" }}>
       <div className="release-hero release-hero--credits">
       <div id="NEWImageDiv" className="release-hero__cover" style={{padding:"1% 0"}}>
         <img 
-          src="https://genwav.xyz/ONEDAY.png"
+          src="https://genwav.xyz/ONEDAY.jpg"
           alt="Pay Off One Day" type="png"
           style={{ height: "auto", width: "auto", maxWidth: "15%", objectFit: "cover", margin: "2% 0", borderRadius:"15px", marginLeft:"5%" }}></img>
       </div>

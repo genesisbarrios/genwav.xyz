@@ -277,10 +277,10 @@ const GENESIS = (props) => {
               <img src="/GENESIS/rabbits.jpg" alt="rabbits 1" className="embla__slide__img" />
             </div>
              <div className="embla__slide">
-              <img src="/GENESIS/ELCAMBIO.png" alt="el cambio 1" className="embla__slide__img" />
+              <img src="/GENESIS/ELCAMBIO.jpg" alt="el cambio 1" className="embla__slide__img" />
             </div>
             <div className="embla__slide">
-              <img src="/GENESIS/La Peli.png" alt="La Peli 1" className="embla__slide__img" />
+              <img src="/GENESIS/La Peli.jpg" alt="La Peli 1" className="embla__slide__img" />
             </div>
             <div className="embla__slide">
               <img src="/GENESIS/cachumbambe.JPG" alt="UP 1" className="embla__slide__img" />
@@ -289,7 +289,7 @@ const GENESIS = (props) => {
               <img src="/GENESIS/ElIngeniero.JPG" alt="UP 2" className="embla__slide__img" />
             </div>
              <div className="embla__slide">
-              <img src="/GENESIS/tn1.png" alt="tn1 1" className="embla__slide__img" />
+              <img src="/GENESIS/tn1.jpg" alt="tn1 1" className="embla__slide__img" />
             </div>
             <div className="embla__slide">
               <img src="/GENESIS/5-DSC01096.jpg" alt="UP 3" className="embla__slide__img" />
@@ -310,13 +310,13 @@ const GENESIS = (props) => {
               <img src="/GENESIS/coraFrio.png" alt="UP 3" className="embla__slide__img" />
             </div>
             <div className="embla__slide">
-              <img src="/GENESIS/releaseparty.png" alt="UP 4" className="embla__slide__img" />
+              <img src="/GENESIS/releaseparty.jpg" alt="UP 4" className="embla__slide__img" />
             </div>
             <div className="embla__slide">
-              <img src="/GENESIS/releaseparty2.png" alt="UP 5" className="embla__slide__img" />
+              <img src="/GENESIS/releaseparty2.jpg" alt="UP 5" className="embla__slide__img" />
             </div>
             <div className="embla__slide">
-              <img src="/GENESIS/tsunami.png" alt="UP 7" className="embla__slide__img"  style={{marginRight:"20px"}}/>
+              <img src="/GENESIS/tsunami.jpg" alt="UP 7" className="embla__slide__img"  style={{marginRight:"20px"}}/>
             </div>
           </div>
         </div>

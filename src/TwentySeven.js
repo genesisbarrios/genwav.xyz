@@ -79,14 +79,14 @@ const Twentyseven = (props) => {
             <title>27 | gen.wav</title>
             <meta id="meta-description" name="description" content="27 - gen.wav" />
             <meta id="og-title" property="og:title" content="27 - gen.wav" />
-            <meta id="og-image" property="og:image" content="https://genwav.xyz/27art.png" />
+            <meta id="og-image" property="og:image" content="https://genwav.xyz/27art.jpg" />
           </MetaTags>
         </div>
     <div style={{ textAlign: "center" }}>
       <div className="release-hero release-hero--credits">
       <div id="NEWImageDiv" className="release-hero__cover" style={{padding:"1% 0"}}>
         <img 
-          src="27art.png"
+          src="27art.jpg"
           alt="ORIGINAL" type="gif"
           style={{ height: "auto", width: "auto", maxWidth: "15%", objectFit: "cover", margin: "2% 0", borderRadius:"15px"}}></img>
       </div>

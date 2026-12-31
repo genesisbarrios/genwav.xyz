@@ -244,7 +244,7 @@ const RELEASES = (props) => {
                   component="img"
                   alt="THE MATRIX Artwork"
                   height="250"
-                  image="https://genwav.xyz/RENACI.png"
+                  image="https://genwav.xyz/RENACI.jpg"
                   title="MATRIX"
                 />
                 <CardContent style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "white", backgroundColor: "rgba(0, 0, 0, 0.5)" }}>
@@ -261,7 +261,7 @@ const RELEASES = (props) => {
                   component="img"
                   alt="UP Artwork"
                   height="250"
-                  image="https://genwav.xyz/UPCoverArt.png"
+                  image="https://genwav.xyz/UPCoverArt.jpg"
                   title="UP"
                 />
                 <CardContent style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "white", backgroundColor: "rgba(0, 0, 0, 0.5)" }}>
@@ -278,7 +278,7 @@ const RELEASES = (props) => {
                   component="img"
                   alt="TURO Artwork"
                   height="250"
-                  image="https://genwav.xyz/TuroArt.png"
+                  image="https://genwav.xyz/TuroArt.jpg"
                   title="TURO"
                 />
                 <CardContent style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "white", backgroundColor: "rgba(0, 0, 0, 0.5)" }}>
@@ -312,7 +312,7 @@ const RELEASES = (props) => {
                   component="img"
                   alt="27 Artwork"
                   height="250"
-                  image="https://genwav.xyz/27art.png"
+                  image="https://genwav.xyz/27art.jpg"
                   title="27"
                 />
                 <CardContent style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "white", backgroundColor: "rgba(0, 0, 0, 0.5)" }}>
@@ -414,7 +414,7 @@ const RELEASES = (props) => {
                   component="img"
                   alt="GENESIS ALBUM ART"
                   height="250"
-                  image="https://genwav.xyz/GEN_COVER_2500.png"
+                  image="https://genwav.xyz/GEN_COVER_2500.jpg"
                   title="GENESIS"
                 />
                 <CardContent style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "white", backgroundColor: "rgba(0, 0, 0, 0.5)" }}>

@@ -115,14 +115,14 @@ const UP = (props) => {
             <title>UP | gen.wav</title>
             <meta id="meta-description" name="description" content="UP - gen.wav" />
             <meta id="og-title" property="og:title" content="UP - gen.wav" />
-            <meta id="og-image" property="og:image" content="https://genwav.xyz/UPCoverArt.png" />
+            <meta id="og-image" property="og:image" content="https://genwav.xyz/UPCoverArt.jpg" />
           </MetaTags>
         </div>
     <div style={{ textAlign: "center" }}>
       <div className="release-hero release-hero--credits">
       <div id="NEWImageDiv" className="release-hero__cover" style={{padding:"1% 0"}}>
         <img 
-          src="/UPCoverArt.png"
+          src="/UPCoverArt.jpg"
           alt="UP" type="img"
           style={{ height: "auto", width: "auto", maxWidth: "15%", objectFit: "cover", margin: "2% 0", borderRadius:"15px"}}></img>
       </div>
@@ -221,7 +221,7 @@ const UP = (props) => {
             <img src="/UP/UpCarousel1.jpg" alt="UP 1" className="embla__slide__img" />
           </div>
           <div className="embla__slide">
-            <img src="/UP/UpCarousel2.png" alt="UP 2" className="embla__slide__img" />
+            <img src="/UP/UpCarousel2.jpg" alt="UP 2" className="embla__slide__img" />
           </div>
           <div className="embla__slide">
             <img src="/UP/UpCarousel3.jpg" alt="UP 3" className="embla__slide__img" />

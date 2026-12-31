@@ -111,7 +111,7 @@ const GAFAS = (props) => {
             <title>GAFAS | KHR!S Joao, gen.wav</title>
             <meta id="meta-description" name="description" content="GAFAS - KHR!S Joao, gen.wav" />
             <meta id="og-title" property="og:title" content="GAFAS - KHR!S Joao, gen.wav" />
-            <meta id="og-image" property="og:image" content="https://genwav.xyz/ONEDAY.png" />
+            <meta id="og-image" property="og:image" content="https://genwav.xyz/ONEDAY.jpg" />
           </MetaTags>
         </div>
     <div style={{ textAlign: "center" }}>

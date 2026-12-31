@@ -324,16 +324,16 @@ const SOLYMAR = (props) => {
                 <img src="/Solymar/genkhris3.jpg" alt="UP 7" className="embla__slide__img" />
               </div>
               <div className="embla__slide">
-                <img src="/Solymar/whoweare.png" alt="UP 8" className="embla__slide__img" />
+                <img src="/Solymar/whoweare.jpg" alt="UP 8" className="embla__slide__img" />
               </div>
               <div className="embla__slide">
-                <img src="/Solymar/thesound.png" alt="UP 9" className="embla__slide__img" />
+                <img src="/Solymar/thesound.jpg" alt="UP 9" className="embla__slide__img" />
               </div>
               <div className="embla__slide">
-                <img src="/Solymar/collage.png" alt="UP 10" className="embla__slide__img" style={{marginRight:"20px"}} />
+                <img src="/Solymar/collage.jpg" alt="UP 10" className="embla__slide__img" style={{marginRight:"20px"}} />
               </div>
                <div className="embla__slide">
-                <img src="/Solymar/listennow.png" alt="UP 10" className="embla__slide__img" style={{marginRight:"20px"}} />
+                <img src="/Solymar/listennow.jpg" alt="UP 10" className="embla__slide__img" style={{marginRight:"20px"}} />
               </div>
             </div>
         </div>

@@ -115,14 +115,14 @@ const MATRIX = (props) => {
             <title>THE MATRIX | gen.wav</title>
             <meta id="meta-description" name="description" content="THE MATRIX - gen.wav" />
             <meta id="og-title" property="og:title" content="THE MATRIX - gen.wav" />
-            <meta id="og-image" property="og:image" content="https://genwav.xyz/RENACI.png" />
+            <meta id="og-image" property="og:image" content="https://genwav.xyz/RENACI.jpg" />
           </MetaTags>
         </div>
     <div style={{ textAlign: "center" }}>
       <div className="release-hero">
       <div id="NEWImageDiv" className="release-hero__cover" style={{padding:"1% 0"}}>
         <img 
-          src="/RENACI.png"
+          src="/RENACI.jpg"
           alt="THE MATRIX" type="img"
           style={{ height: "auto", width: "auto", maxWidth: "20%", objectFit: "cover", margin: "2% 0", borderRadius:"15px"}}></img>
       </div>
