@@ -87,12 +87,15 @@ const TUCALOR = () => {
         /* Mobile: same sizing as before, stacked */
         @media (max-width: 768px) {
           /* cover, title and links fill one screen under the header */
-          .tc-main { flex-direction: column; justify-content: center; gap: 0; padding: 8px 0; min-height: calc(100svh - var(--tc-header, 64px)); }
-          .tc-cover { width: min(54vw, 34svh); max-width: none; margin: 0; aspect-ratio: 1 / 1; }
-          .tc-side { width: 84%; margin-bottom: 0; }
+          /* the title and links are exactly as wide as the cover */
+          .tc-main { --tc-w: min(54vw, 34svh); flex-direction: column; justify-content: center; gap: 0; padding: 8px 0; min-height: calc(100svh - var(--tc-header, 64px)); }
+          .tc-cover { width: var(--tc-w); max-width: none; margin: 0; aspect-ratio: 1 / 1; }
+          .tc-side { width: var(--tc-w); margin-bottom: 0; }
           .tc-title { margin: 3svh 0; font-size: 1em; }
           .tc-links { gap: 0; }
-          .tc-link { padding: 1px 4px; }
+          .tc-link { padding: 1px 0; }
+          .tc-link__name { font-size: 0.9em; min-width: 0; }
+          .tc-link .pre-save-button { margin-left: 6px; }
           .tc-socials { padding-top: 2% !important; padding-bottom: 5% !important; }
           .tc-shoot .embla__slide__img { height: 200px; }
           .tc-link .logoSize { width: 25px; height: 32px; }
