@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import useEmblaCarousel from "embla-carousel-react";
 import './styles.css'
 import Grid from '@material-ui/core/Grid'
 import MetaTags from 'react-meta-tags';
@@ -21,7 +22,11 @@ const LINKS = [
   { name: "Amazon", color: "#FF7000", Icon: AmazonLogo, track: "Amazon Music", href: "https://music.amazon.com/albums/B0HWXR725H?trackAsin=B0HWXVF6K4" },
 ];
 
+// Tu Calor shoot (photos: @imake305music)
+const SHOOT = Array.from({ length: 12 }, (_, i) => `/TUCALOR/shoot/tucalor${i + 1}.jpg`);
+
 const TUCALOR = () => {
+  const [emblaRef] = useEmblaCarousel({ loop: true, align: "center", containScroll: "trimSnaps" });
 
   useEffect(() => {
     //hide elements
@@ -73,8 +78,11 @@ const TUCALOR = () => {
         .tc-link__name { display: flex; align-items: center; font-weight: 600; }
         .tc-link .logoSize { width: 44px; height: 44px; }
         .tc-socials { padding-top: 1vh !important; padding-bottom: 2vh !important; }
-        /* Keychain: centered under everything on desktop, under the form on mobile */
-        .tc-kc-side { display: none; }
+        .tc-shoot { margin: 32px auto 4px; }
+        .tc-shoot .embla__slide__img { height: 420px; aspect-ratio: 1080 / 607; }
+        .tc-credit { text-align: center; font-size: 0.8em; opacity: 0.6; margin: 0 0 24px; }
+        .tc-credit a { color: inherit; }
+        .tc-kc { width: min(420px, 40vw); margin: 0 auto; }
         /* Mobile: same sizing as before, stacked */
         @media (max-width: 768px) {
           .tc-main { flex-direction: column; gap: 0; padding: 0; min-height: 0; }
@@ -83,8 +91,8 @@ const TUCALOR = () => {
           .tc-title { margin: 0 0 2%; font-size: 1em; }
           .tc-side { margin-bottom: 12px; }
           .tc-socials { padding-top: 2% !important; padding-bottom: 5% !important; }
-          .tc-kc-side { display: block; }
-          .tc-kc-below { display: none; }
+          .tc-shoot .embla__slide__img { height: 200px; }
+          .tc-kc { width: 80%; }
         }
       `}
     </style>
@@ -109,11 +117,21 @@ const TUCALOR = () => {
             </div>
           ))}
         </div>
-        <KeychainLink className="tc-kc-side" style={{ width: "100%", margin: "16px auto 0" }} />
       </div>
     </div>
 
-      <KeychainLink className="tc-kc-below" style={{ width: "min(420px, 40vw)", margin: "0 auto" }} />
+      <div className="embla tc-shoot" ref={emblaRef}>
+        <div className="embla__container">
+          {SHOOT.map((src, i) => (
+            <div className="embla__slide" key={src}>
+              <img src={src} alt={`Tu Calor shoot ${i + 1}`} className="embla__slide__img" loading={i < 3 ? "eager" : "lazy"} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <p className="tc-credit">📸 <a href="https://www.instagram.com/imake305music/" target="_blank" rel="noopener noreferrer">@imake305music</a></p>
+
+      <KeychainLink className="tc-kc" />
 
       <Grid className="linksContainer tc-socials" container spacing={3} style={{maxWidth: "35%", margin:"0 auto"}}>
         <Grid item xs={12} sm={12}>
