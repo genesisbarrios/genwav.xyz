@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import './styles.css'
 import Grid from '@material-ui/core/Grid'
@@ -26,7 +26,21 @@ const LINKS = [
 // Tu Calor shoot (photos: @imake305music), in display order; 13 and 14 are Qil
 const SHOOT = [2, 14, 1, 13, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => `/TUCALOR/shoot/tucalor${n}.jpg`);
 
+// The music video premieres Jan 2, 2027 at 11:45am New York time; hidden until then.
+const VIDEO_ID = "j5CqTleaaw8";
+const VIDEO_LIVE_AT = Date.parse("2027-01-02T11:45:00-05:00");
+
 const TUCALOR = () => {
+  const [videoLive, setVideoLive] = useState(() => Date.now() >= VIDEO_LIVE_AT);
+  // Pages already open when it goes live show it without a refresh
+  useEffect(() => {
+    if (videoLive) return;
+    const ms = VIDEO_LIVE_AT - Date.now();
+    if (ms <= 0) { setVideoLive(true); return; }
+    const t = setTimeout(() => setVideoLive(true), Math.min(ms, 2147483647));
+    return () => clearTimeout(t);
+  }, [videoLive]);
+
   const [emblaRef] = useEmblaCarousel({ loop: true, align: "center", containScroll: "trimSnaps" });
 
   useEffect(() => {
@@ -126,6 +140,19 @@ const TUCALOR = () => {
         </div>
       </div>
     </div>
+
+      {videoLive && (
+        <div className="release-media">
+          <iframe id="NEWVideo" style={{display:"block", margin:"0 auto 3%", maxWidth:"100%"}} width="50%" height="415" src={`https://www.youtube.com/embed/${VIDEO_ID}`} title="Tu Calor (Mi Salvación) - gen.wav & Qil Official Music Video" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+
+          <div className="aboutNEW" style={{marginBottom:"3%"}}>
+            <h2>Credits</h2>
+            <h4>Tu Calor (Mi Salvación)</h4>
+            <p>By <a href="https://www.instagram.com/gen.wav/" target="_blank" rel="noopener noreferrer">gen.wav</a> &amp; <a href="https://www.instagram.com/qillionaire_/" target="_blank" rel="noopener noreferrer">Qil</a></p>
+            <p>Photos by <a href="https://www.instagram.com/imake305music/" target="_blank" rel="noopener noreferrer">@imake305music</a></p>
+          </div>
+        </div>
+      )}
 
       <div className="embla tc-shoot" ref={emblaRef}>
         <div className="embla__container">
